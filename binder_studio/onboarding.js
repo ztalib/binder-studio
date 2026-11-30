@@ -14,6 +14,7 @@ window.renderNavigation = () => {
   const hasTarget = Object.keys(current?.evidence || {}).length > 0;
   const planReady = window.agentState?.campaign_id === current?.id && window.agentState?.decision_options?.run_design?.current;
   const latest = scientificRuns.find(r => r.kind !== "reference_control");
+  document.querySelector(".return-loop").hidden = !latest;
   const complete = {setup: !!current, discover: hasTarget && planReady, plan: !!latest, run: !!latest && ["awaiting_review", "completed"].includes(latest.status), review: false};
   for (const b of document.querySelectorAll('#workflowNav > button[data-step]')) {
     const step = b.dataset.step;
@@ -96,7 +97,7 @@ document.addEventListener('click', async e => {
     try { await window.refreshReadiness(); }
     catch(err) { notice(err); }
   }
-  if (e.target.closest('[data-connections]')) workspaceView('settings');
+  if (e.target.closest('[data-connections]')) { agentDialog.close(); workspaceView('settings'); }
 });
 window.renderNavigation();
 window.refreshReadiness().catch(notice);

@@ -156,7 +156,7 @@ window.renderProposal = () => {
     const blocked = a.review_limits && !a.review_limits.available;
     content = `<p class="muted">${missing}</p>${blocked ? `<p class="action-blocker"><strong>Review paused.</strong> ${escapeText(a.review_limits.message)}</p>` : attempt?.status === "blocked" ? `<p class="action-blocker">${escapeText(attempt.error)}</p>` : ""}`;
     action = blocked
-      ? '<button class="primary" data-allowance>Update review budget</button>'
+      ? reviewRecoveryButton(a.review_limits, "primary")
       : `<button class="primary" data-recommend>Prepare ${chosenAction === "manual_af3" ? "AF3 panel" : actionNames[chosenAction].toLowerCase()}</button>`;
   }
   $("currentRecommendation").innerHTML =
@@ -200,20 +200,27 @@ function renderDiscovery() {
     : prepared
       ? "Continue to Design plan"
       : "Prepare design plan";
-  button.disabled = busy;
+  button.disabled = busy || (!prepared && a.review_limits?.available === false);
   const status = $("discoveryDecisionStatus");
   if (busy) status.textContent = "Checking target mapping and source controls.";
   else if (prepared)
     status.textContent = "Your plan is ready. Continue to Design plan to review the proposed experiment and budget.";
   else if (a.review_limits && !a.review_limits.available)
-    status.innerHTML = `<span class="muted">${escapeText(a.review_limits.message)}</span> <button class="text-button" data-allowance>Update review budget</button>`;
+    status.innerHTML = `<span class="muted">${escapeText(a.review_limits.message)}</span> ${reviewRecoveryButton(a.review_limits)}`;
   else status.textContent = "Uses the AI adviser within your campaign budget. Preparing a plan does not start binder generation.";
+}
+function reviewRecoveryButton(limit, style = "text-button") {
+  if (limit?.reasons?.some(reason => reason.includes("AI connection")))
+    return `<button class="${style}" data-connections>Open connections</button>`;
+  if (limit?.unreserved_usd < limit?.per_review_usd)
+    return `<button class="${style}" data-budget-settings>Edit budget</button>`;
+  return `<button class="${style}" data-allowance>Renew AI review permission</button>`;
 }
 function updateAgentAvailability() {
   const limit = window.agentState?.review_limits;
   $("agentLimitNotice").innerHTML =
     limit && !limit.available
-      ? `<p class="action-blocker">${escapeText(limit.message)} <button class="text-button" data-allowance>Update review budget</button></p>`
+      ? `<p class="action-blocker">${escapeText(limit.message)} ${reviewRecoveryButton(limit)}</p>`
       : "";
   $("agentSend").disabled = agentWorking || limit?.available === false;
   renderBudget();
