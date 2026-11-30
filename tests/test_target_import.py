@@ -174,6 +174,15 @@ class TargetImportTests(unittest.TestCase):
             entry = result["messages"][-1]
             self.assertEqual(entry["status"], "completed", entry.get("error"))
             self.assertEqual(model.call_count, 2)
+            proposal_context = json.loads(
+                model.call_args_list[0].args[0]["messages"][1]["content"]
+            )["context"]
+            self.assertEqual(proposal_context["round_history"], [])
+            self.assertIn("target-surface", proposal_context["available_evidence_ids"])
+            self.assertIn(
+                "empty round_history",
+                model.call_args_list[1].args[0]["messages"][-1]["content"],
+            )
             view = agent.view(state["id"])
             protocol = view["science_protocol"]
             self.assertEqual(protocol["selection"]["authority"], "diagnostic_only")

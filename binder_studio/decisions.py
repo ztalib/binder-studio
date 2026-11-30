@@ -1010,9 +1010,13 @@ def recommend(agent, key, request_id, preferred="auto", phase="review"):
                         "evidence",
                         "design_defaults",
                         "evidence_rules",
+                        "round_history",
                     )
                 }
                 instructions += "\nDISCOVERY: assess this selected target, residue mapping and supplied source controls. Prepare its initial design panel or name a precise blocker. Later design/prediction outcomes are reviewed separately. Never choose AF3 or wet-lab preparation in Discovery."
+            context["available_evidence_ids"] = sorted(
+                supplied_evidence_ids(context, report)
+            )
             conversation = [
                 dict(role="system", content=instructions),
                 dict(
@@ -1104,6 +1108,16 @@ def recommend(agent, key, request_id, preferred="auto", phase="review"):
                 return json.loads(choice["message"]["content"])
 
             def validate_choice(answer):
+                ids = supplied_evidence_ids(context, report)
+                if (
+                    not answer.get("evidence_ids")
+                    or not set(answer["evidence_ids"]) <= ids
+                ):
+                    raise ValueError(
+                        "Cite exact available_evidence_ids only: "
+                        + ", ".join(sorted(ids))
+                        + ". Do not create IDs for nested fields."
+                    )
                 if preferred != "auto" and answer.get("action") not in (
                     preferred,
                     "blocked",
@@ -1155,7 +1169,12 @@ def recommend(agent, key, request_id, preferred="auto", phase="review"):
                 conversation.append(
                     dict(
                         role="user",
-                        content="Audit the proposed action against measured evidence and chronological round_history. Require a testable measurement and specific next actions for both outcomes in decision_test. Provisional ranking is usable evidence, not a validated cutoff or an automatic blocker. State exactly what changes from the latest round; do not call a previously tried hotspot set new. Known-pair controls did not use design hotspots as restraints. Return the exact validated panel or a precise blocker. Do not delegate available saved-data analysis to the researcher. Do not change frozen grades.",
+                        content=(
+                            "For Discovery, audit target mapping, coordinate-grounded site choice and diagnostic scope. An empty round_history explicitly means no design rounds exist: assess a first experiment without demanding previous measurements, rankings or a latest round. "
+                            if phase == "discovery"
+                            else ""
+                        )
+                        + "Audit the proposed action against measured evidence and chronological round_history. Require a testable measurement and specific next actions for both outcomes in decision_test. Provisional ranking is usable evidence, not a validated cutoff or an automatic blocker. State exactly what changes from the latest round; do not call a previously tried hotspot set new. Known-pair controls did not use design hotspots as restraints. Return the exact validated panel or a precise blocker. Do not delegate available saved-data analysis to the researcher. Do not change frozen grades.",
                     )
                 )
                 answer = invoke(audit=True)

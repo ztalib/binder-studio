@@ -70,6 +70,16 @@ class DecisionTests(unittest.TestCase):
             self.agent.active_proposal(self.agent.get(self.key))["id"], entry["id"]
         )
 
+    def test_invented_nested_citation_is_repaired_before_audit(self):
+        invalid = dict(self.answer_fields, evidence_ids=["invented_nested_field"])
+        state, model = self.decide([invalid, self.answer_fields, self.answer_fields])
+        self.assertEqual(model.call_count, 3)
+        self.assertEqual(state["messages"][-1]["status"], "completed")
+        self.assertIn(
+            "exact available_evidence_ids",
+            model.call_args_list[1].args[0]["messages"][-1]["content"],
+        )
+
     def test_missing_experiment_outcome_is_repaired_before_acceptance(self):
         invalid = dict(
             self.answer_fields,
