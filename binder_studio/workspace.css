@@ -1123,7 +1123,13 @@ dialog::backdrop {
 .campaign-budget { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1rem; }
 
 /* Workflow page polish: plain page heading, readable step states, stage pipeline in the main column. */
-.workflow-content { max-width: 880px; }
+/* Keep reading width on guided steps; Results keeps full width for its tables. */
+.workflow-heading,
+#stageProgress,
+#panel-setup,
+#panel-discover,
+#panel-plan,
+#panel-run { max-width: 880px; }
 .workflow-heading {
   background: none;
   border: 0;
@@ -1225,3 +1231,5 @@ dialog::backdrop {
 /* Run empty state: one clear action. */
 #runProgress > h2:first-child { margin-bottom: 6px; }
 #runProgress > p { color: var(--soft); }
+.stage-counts { margin-top: 18px; }
+.stage-counts caption { caption-side: top; text-align: left; font-size: 13px; color: var(--soft); padding: 0 0 8px; }

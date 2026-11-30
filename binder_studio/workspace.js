@@ -778,7 +778,7 @@ window.renderWorkspace = (state, runs) => {
   $("innerLoop").innerHTML = pipelineStages
     .map(
       ([name]) =>
-        `<li${progressByName[name] ? ' class="has-progress"' : ""}><strong>${name}</strong><span>${progressByName[name] || "Not run"}</span></li>`,
+        `<li${/\d+\s*\/\s*\d+/.test(progressByName[name] || "") ? ' class="has-progress"' : ""}><strong>${name}</strong><span>${progressByName[name] || "Not run"}</span></li>`,
     )
     .join("");
   if (
