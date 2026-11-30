@@ -86,7 +86,7 @@ Select the **Binder Studio** kernel and **Run All**. This reads `.studio-demo`; 
 For your own target, import the structure in **Discover**, then choose **Analyze target**. The adviser proposes and audits an initial design panel. Inspect its target, mapped hotspot residues, batch size and limitations in **Plan** before approving execution. The first custom-target pilot is **diagnostic only**: it measures folding and site placement, and cannot establish functional blocking, conformational selectivity, novelty or measured binding. Specialized comparison panels still require a prepared case.
 
 
-Create a **separate live workspace**, install the provider dependencies and configure your own credentials. Start with a small, explicitly budgeted MBP round. Follow [the live walkthrough](docs/running-campaigns.md) in either the UI or `notebooks/manual.ipynb`; both call the same engine. The notebook can advance an approved round without a browser server.
+Create a **separate live workspace**, install the provider dependencies and configure your own credentials. Start with one backbone and two sequences in an explicitly budgeted diagnostic round. Follow [the live walkthrough](docs/running-campaigns.md) in either the UI or `notebooks/manual.ipynb`; both call the same engine. The notebook can advance an approved round without a browser server.
 
 API keys: OpenAI for new adviser calls, NVIDIA for RFdiffusion generation, Boltz for folding/complex predictions. ProteinMPNN runs locally and requires PyTorch plus separately downloaded code and weights. AF3 has a separate optional setup and is not needed for the MBP demo.
 
