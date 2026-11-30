@@ -44,12 +44,19 @@ function planFields(s) {
   const target = current?.case.metadata?.roles?.find((r) =>
     r.role.toLowerCase().includes("target"),
   );
+  const surface = Object.values(current?.evidence || {}).find(
+    (e) => e.operation === "target_surface" && e.chain === s.chain,
+  );
+  const mappedHotspots = surface
+    ? s.hotspots.map((id) => surface.residue_map.find((r) => r.residue === id)?.author_residue || "unmapped")
+    : null;
   return `<table class="parameter-table"><tbody>${[
     [
       "Target",
       `${target?.name || "Target"} · ${s.chain}:${s.first_residue}–${s.last_residue}`,
     ],
-    ["Hotspots", s.hotspots.join(", ")],
+    [surface ? "Hotspots (prepared IDs)" : "Hotspots", s.hotspots.join(", ")],
+    ...(mappedHotspots ? [["Original structure IDs", `${s.chain}: ${mappedHotspots.join(", ")}`]] : []),
     ["Backbones", s.backbones],
     ["Sequences / backbone", s.sequences_per_backbone],
     ["Total sequences", s.backbones * s.sequences_per_backbone],
