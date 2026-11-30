@@ -87,13 +87,19 @@ def main():
                     if r.get("kind") != "reference_control"
                     for n in range(1, r["round"] + 1)
                 ]
-                texts = "\n".join(
+                texts = "".join(
                     o.get("text", "")
                     for c in notebook.cells
                     for o in c.get("outputs", [])
                 )
-                expected = "STAGE_RECORDS " + json.dumps(reports, sort_keys=True)
-                assert expected in texts
+                # Browser JSON normalizes 3.0 to 3; compare records, not their spelling.
+                records_line = next(
+                    line
+                    for line in texts.splitlines()
+                    if line.startswith("STAGE_RECORDS ")
+                )
+                observed = json.loads(records_line.removeprefix("STAGE_RECORDS "))
+                assert observed == reports
                 latest = next(r for r in runs if r.get("kind") != "reference_control")
                 candidate = next(
                     c
