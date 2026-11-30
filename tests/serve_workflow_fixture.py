@@ -68,6 +68,11 @@ def main():
             )
 
         with (
+            # Local tools are fixture implementations too; the dev extra need not install ML weights.
+            patch(
+                "binder_studio.readiness.installation_checks",
+                return_value=[dict(name="Fixture tools", ready=True)],
+            ),
             patch.object(providers, "mpnn_location"),
             patch.object(providers, "json_request", fake.json_request),
             patch.object(providers, "generation_body", fake.generation_body),

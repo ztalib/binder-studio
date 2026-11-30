@@ -1,6 +1,7 @@
 """Walk the real browser and notebook through one interrupted offline campaign."""
 
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -56,9 +57,9 @@ def main():
         try:
             page.goto(url)
             page.get_by_role("button", name="New campaign").click()
-            page.get_by_label("Case", exact=True).select_option("mbp")
+            page.get_by_label("Starting point", exact=True).select_option("mbp")
             page.get_by_text("off7 wild type", exact=True).wait_for()
-            page.get_by_role("button", name="Save campaign").click()
+            page.get_by_role("button", name="Save and choose target").click()
             page.get_by_text("More", exact=True).click()
             page.get_by_role("button", name="Reference history", exact=True).click()
             page.get_by_role("button", name="Import next source step").click()
@@ -82,13 +83,13 @@ def main():
             )
             assert page.locator("#results tbody tr").count() == 1
             page.get_by_role("button", name="Back to campaign", exact=True).click()
-            page.get_by_role("button", name="2 · Discover", exact=True).click()
+            page.get_by_role("button", name=re.compile(r"^2 · Target\b")).click()
             page.locator("#targetEvidence").evaluate("el => el.open = true")
             page.get_by_text(
                 "17 target residues contact the reference across 42 residue pairs.",
                 exact=True,
             ).wait_for()
-            page.get_by_role("button", name="3 · Plan", exact=True).click()
+            page.get_by_role("button", name=re.compile(r"^3 · Design plan\b")).click()
             page.get_by_text("Manual preparation", exact=True).click()
             page.get_by_text(
                 "Construct, hotspots and batch settings", exact=True
@@ -112,7 +113,7 @@ def main():
                 "evidence"
             ]
             assert len(evidence_before["1svx-interface"]["patch"]) == 17
-            page.get_by_role("button", name="2 · Discover", exact=True).click()
+            page.get_by_role("button", name=re.compile(r"^2 · Target\b")).click()
             page.locator("#targetEvidence").evaluate("el => el.open = true")
             page.locator("#structure").screenshot(path=str(workspace / "structure.png"))
         finally:
@@ -131,9 +132,11 @@ def main():
             "PREPARE_DESIGN = False", "PREPARE_DESIGN = True"
         )
         env = dict(os.environ, STUDIO_WORKSPACE=str(workspace))
-        NotebookClient(book, timeout=30, kernel_name=os.environ.get("STUDIO_TEST_KERNEL", "python3")).execute(
-            cwd=str(ROOT), env=env
-        )
+        NotebookClient(
+            book,
+            timeout=30,
+            kernel_name=os.environ.get("STUDIO_TEST_KERNEL", "python3"),
+        ).execute(cwd=str(ROOT), env=env)
         nbformat.write(book, workspace / "manual.executed.ipynb")
         notebook_report = "".join(
             o.get("text", "")

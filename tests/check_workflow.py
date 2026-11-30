@@ -1,6 +1,7 @@
 """Regression for the operator's saved-plan → discussion → execution handoff."""
 
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -40,9 +41,11 @@ def main():
             )
             page.on(
                 "console",
-                lambda m: print("BROWSER", m.type, m.text, flush=True)
-                if m.type == "error"
-                else None,
+                lambda m: (
+                    print("BROWSER", m.type, m.text, flush=True)
+                    if m.type == "error"
+                    else None
+                ),
             )
             page.on(
                 "requestfailed",
@@ -86,14 +89,18 @@ def main():
                 },
             ).ok
             page.reload()
-            page.get_by_role("button", name="5 · Review", exact=True).click()
-            page.get_by_role("button", name="Update review budget", exact=True).click()
+            page.get_by_role("button", name=re.compile(r"^5 · Results\b")).click()
+            page.get_by_role(
+                "button", name="Renew AI review permission", exact=True
+            ).click()
             page.get_by_label("Campaign cap ($)", exact=True).fill("15")
             page.get_by_role("button", name="Close budget", exact=True).click()
             unchanged = page.request.get(url + "/api/agents/" + key).json()
             assert unchanged["review_limits"]["total_cap_usd"] == 10
             assert unchanged["model_requests"] == initial["model_requests"]
-            page.get_by_role("button", name="Update review budget", exact=True).click()
+            page.get_by_role(
+                "button", name="Renew AI review permission", exact=True
+            ).click()
             page.get_by_label("Campaign cap ($)", exact=True).fill("15")
             page.get_by_role(
                 "button", name="Approve and prepare design panel", exact=True
@@ -118,14 +125,46 @@ def main():
                     "max_agent_cost_usd": 3,
                 },
             ).ok
-            page.get_by_role("button", name="2 · Discover", exact=True).click()
-            page.get_by_role("button", name="Analyze target", exact=True).click()
-            page.get_by_role("button", name="Review target plan", exact=True).wait_for()
+            page.get_by_role("button", name=re.compile(r"^2 · Target\b")).click()
+            page.get_by_role("button", name="Prepare design plan", exact=True).click()
+            page.get_by_role(
+                "button", name="Continue to Design plan", exact=True
+            ).wait_for()
             assert page.locator("#panel-discover").is_visible()
             assert not page.locator("#panel-review").is_visible()
-            page.get_by_role("button", name="Review target plan", exact=True).click()
-            page.get_by_role("heading", name="Proposed panel").wait_for()
+            page.get_by_role(
+                "button", name="Continue to Design plan", exact=True
+            ).click()
+            page.get_by_role("heading", name="Proposed experiment").wait_for()
             key = page.request.get(url + "/api/campaigns").json()[0]
+            # Check the revised Run layout with a real saved fixture proposal.
+            page.get_by_role("button", name=re.compile(r"^4 · Run\b")).click()
+            page.get_by_role(
+                "heading", name="Your design plan is ready", exact=True
+            ).wait_for()
+            assert page.locator(".workflow-content > #stageProgress").is_visible()
+            assert page.locator("#workflowNav #stageProgress").count() == 0
+            assert page.locator('#workflowNav > button[data-state="next"]').count() == 1
+            assert page.locator(".workflow-heading").evaluate(
+                "el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(el).borderBottomWidth === '0px'"
+            )
+            assert page.locator("#innerLoop").evaluate(
+                "el => getComputedStyle(el).display === 'flex'"
+            )
+            page.get_by_role("button", name="Review plan →", exact=True).wait_for()
+            for width in (390, 320):
+                page.set_viewport_size({"width": width, "height": 844})
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth <= innerWidth"
+                ), width
+            page.set_viewport_size({"width": 1080, "height": 900})
+            if os.environ.get("STUDIO_TEST_ARTIFACTS"):
+                artifacts = Path(os.environ["STUDIO_TEST_ARTIFACTS"])
+                artifacts.mkdir(parents=True, exist_ok=True)
+                page.screenshot(
+                    path=str(artifacts / "workflow-run-layout.png"), full_page=True
+                )
+            page.get_by_role("button", name="Review plan →", exact=True).click()
             page.get_by_role("button", name="Edit", exact=True).click()
             page.get_by_label("Seed", exact=True).fill("91")
             page.get_by_role("button", name="Save changes").click()
@@ -137,12 +176,12 @@ def main():
             assert proposal["accepted"] and not proposal.get("run_id")
             assert page.request.get(url + "/api/live/" + key).json() == []
             page.reload()
-            page.get_by_role("button", name="3 · Plan", exact=True).click()
-            page.get_by_role("button", name="Start this round", exact=True).wait_for()
+            page.get_by_role("button", name=re.compile(r"^3 · Design plan\b")).click()
+            page.get_by_role("button", name="Review and start", exact=True).wait_for()
             assert page.get_by_role(
-                "button", name="Start this round", exact=True
+                "button", name="Review and start", exact=True
             ).is_enabled()
-            page.get_by_role("button", name="5 · Review", exact=True).click()
+            page.get_by_role("button", name=re.compile(r"^5 · Results\b")).click()
             page.get_by_role("button", name="Discuss", exact=True).click()
             page.get_by_label("Your question", exact=True).fill(
                 "Explain the batch without changing the plan."
@@ -154,16 +193,16 @@ def main():
             page.get_by_role("button", name="Close discussion").click()
             page.get_by_role("button", name="Review panel", exact=True).click()
             before = page.request.get(url + "/api/agents/" + key).json()
-            page.get_by_role("button", name="Start this round", exact=True).click()
+            page.get_by_role("button", name="Review and start", exact=True).click()
             page.get_by_role("heading", name="Start one design round").wait_for()
             assert page.request.get(url + "/api/live/" + key).json() == []
             page.get_by_role(
                 "button", name="Approve and start round", exact=True
             ).click()
             try:
-                page.get_by_role(
-                    "button", name="Review this round", exact=True
-                ).wait_for(timeout=45000)
+                page.get_by_role("button", name="View results", exact=True).wait_for(
+                    timeout=45000
+                )
             except Exception:
                 print("WORKFLOW FAILURE:", page.locator("body").inner_text()[-7000:])
                 print(
@@ -204,7 +243,7 @@ def main():
             )
             assert duplicate.ok
             assert page.request.get(url + "/api/live/" + key).json() == runs
-            page.get_by_role("button", name="Review this round", exact=True).click()
+            page.get_by_role("button", name="View results", exact=True).click()
             page.get_by_role("heading", name="Round 1 · Results ready").wait_for()
             page.get_by_role("button", name="Review panel", exact=True).wait_for()
             page.get_by_role("button", name="Discuss", exact=True).click()
@@ -268,7 +307,7 @@ def main():
             page.get_by_role("button", name="Review panel", exact=True).wait_for()
             page.get_by_label("Next action", exact=True).select_option("manual_af3")
             page.get_by_role(
-                "button", name="Update review budget", exact=True
+                "button", name="Renew AI review permission", exact=True
             ).wait_for()
             page.wait_for_function(
                 "document.querySelector('#decisionType').value === 'manual_af3'"
@@ -279,10 +318,12 @@ def main():
                 page.request.get(url + "/api/agents/" + key).json()["model_requests"]
                 == after["model_requests"]
             )
-            page.get_by_role("button", name="2 · Discover", exact=True).click()
-            page.get_by_role("button", name="Analyze target", exact=True).click()
+            page.get_by_role("button", name=re.compile(r"^2 · Target\b")).click()
+            assert not page.get_by_role(
+                "button", name="Prepare design plan", exact=True
+            ).is_enabled()
             assert page.locator("#panel-discover").is_visible()
-            page.get_by_role("button", name="5 · Review", exact=True).click()
+            page.get_by_role("button", name=re.compile(r"^5 · Results\b")).click()
             assert not page.get_by_role(
                 "button", name="Rename", exact=True
             ).is_visible()
