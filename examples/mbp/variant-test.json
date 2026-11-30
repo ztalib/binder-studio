@@ -1,0 +1,40 @@
+{
+  "title": "off7 mutant diagnostic panel",
+  "asset_sha256": "74b49c04a14a29cb76f41ed7f56fdf633e236fefb20843b30b60b86d15c370e9",
+  "target": {
+    "chain": "B",
+    "first": 5,
+    "last": 373,
+    "residues": 369
+  },
+  "reference": {
+    "chain": "A",
+    "first": 12,
+    "last": 168,
+    "residues": 157
+  },
+  "max_seconds": 1800,
+  "sources": [
+    "https://www.rcsb.org/structure/1SVX",
+    "https://github.com/wallnerlab/DockQ",
+    "https://api.boltz.bio/docs/api/guides/predictions/"
+  ],
+  "interpretation": "One fixed-seed prediction each for Y81A and F79A, compared with the existing wild-type seed 17 prediction. Mutations use author chain A residue IDs, verified against deposited residue identity. Same resolved constructs and predictor settings as the known-pair protocol. DockQ here is similarity to wild-type coordinates, not recovery of a measured mutant structure. A plausible mutant pose does not invalidate the published SPR result. No affinity or nonbinding classification will be inferred from these two predictions; no retrospective threshold tuning.",
+  "kind": "variant_diagnostic",
+  "variants": [
+    {
+      "label": "off7 Y81A \u00b7 weakened SPR control",
+      "residue": "81",
+      "from": "Y",
+      "to": "A",
+      "seed": 17
+    },
+    {
+      "label": "off7 F79A \u00b7 SPR detection-limited control",
+      "residue": "79",
+      "from": "F",
+      "to": "A",
+      "seed": 17
+    }
+  ]
+}

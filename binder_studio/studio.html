@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Binder Studio</title>
+  <link rel="stylesheet" href="/studio.css" /><link
+    rel="stylesheet"
+    href="/workspace.css"
+  />
+  <header>
+    <div>
+      <span class="brand">Binder Studio</span>
+      <nav aria-label="Workspace">
+        <button id="projectTab">Project overview</button
+        ><button id="campaignTab" aria-current="true">Campaign</button
+        ><button id="reviewTab">Build review</button
+        ><button id="settingsTab">Settings</button>
+      </nav>
+    </div>
+  </header>
+  <script defer src="/demo-mode.js"></script>
+  <main>
+    <p role="alert" id="notice"></p>
+    <p id="demoBanner" hidden style="padding:16px;border:1px solid #5db6af;border-radius:12px;background:#e4f4f3;color:#17343e"><strong>Saved MBP demo · read-only</strong><br>Real historical results. No new submissions. Costs and pending proposals shown below belong to the recorded campaign. Start a separate live workspace to run new work.</p>
+    <div id="campaignView">
+      <div class="bar">
+        <h1 id="campaignHeading">Campaign</h1>
+        <div>
+          <select id="history" aria-label="Saved campaigns" hidden></select>
+          <button id="newCampaign">New campaign</button>
+        </div>
+      </div>
+      <p class="muted">
+        Campaign workspace · Reference evidence and scientific runs · AF3
+        reserved for joint manual review
+      </p>
+      <section id="setup" hidden>
+        <h2>Set up a campaign</h2>
+        <form id="settings">
+          <label
+            >Campaign name<input id="campaignName" maxlength="100" required
+          /></label>
+          <label for="caseChoice">Case</label
+          ><select id="caseChoice"></select>
+          <div id="casePreview"></div>
+          <div class="grid">
+            <div>
+              <label
+                >Objective<textarea
+                  id="objective"
+                  rows="3"
+                  required
+                  maxlength="500"
+                ></textarea>
+              </label>
+              <details id="planEditor">
+                <summary>Review or edit proposed rounds</summary>
+                <label
+                  >Round definitions (JSON)<textarea
+                    id="plans"
+                    rows="9"
+                    required
+                  ></textarea>
+                </label>
+              </details>
+            </div>
+            <div>
+              <label
+                >Maximum rounds<input
+                  id="roundCap"
+                  type="number"
+                  min="1"
+                  max="100"
+                  value="2"
+                  required
+              /></label>
+              <label
+                >Maximum new evidence reads<input
+                  id="readCap"
+                  type="number"
+                  min="1"
+                  max="10000"
+                  value="3"
+                  required
+              /></label>
+              <label
+                >Elapsed time limit in seconds<input
+                  id="timeCap"
+                  type="number"
+                  min="1"
+                  max="86400"
+                  value="300"
+                  required
+              /></label>
+            </div>
+          </div>
+          <button class="primary">Save campaign</button>
+          <button id="cancelSetup" type="button">Close setup</button>
+        </form>
+      </section>
+      <div id="empty" class="card" hidden>
+        <h2>Open your first campaign</h2>
+        <p>Choose New campaign to review the objective and limits.</p>
+      </div>
+      <div id="live" hidden>
+        <div id="referenceStage" class="grid">
+          <section>
+            <h2 id="title"></h2>
+            <p id="reason"></p>
+            <p id="proposal"></p>
+            <p id="why" class="muted"></p>
+            <div class="actions">
+              <button class="primary" data-action="one">Run one round</button
+              ><button data-action="bounded">Run within limits</button
+              ><button data-action="pause">Pause</button
+              ><button data-action="finish">Finish</button>
+            </div>
+          </section>
+          <aside class="card">
+            <h2>Run limits</h2>
+            <dl id="limits"></dl>
+          </aside>
+        </div>
+        <section id="scienceSection">
+          <h2>Scientific execution</h2>
+          <p class="muted">
+            Single-sample exploratory checks. Independent monomer refolding,
+            AF3, measured binding and specificity remain unassessed.
+          </p>
+          <div id="science">
+            <p class="muted">
+              Prepare a target input to configure a real pilot.
+            </p>
+          </div>
+          <details>
+            <summary>Provider connections</summary>
+            <p id="connectionStatus" class="muted"></p>
+            <form id="connectionForm">
+              <label
+                >NVIDIA key<input
+                  id="NVIDIA_API_KEY"
+                  type="password"
+                  autocomplete="off"
+              /></label>
+              <label
+                >Boltz key<input
+                  id="BOLTZ_API_KEY"
+                  type="password"
+                  autocomplete="off"
+              /></label>
+              <label
+                >OpenAI key<input
+                  id="OPENAI_API_KEY"
+                  type="password"
+                  autocomplete="off"
+              /></label>
+              <button>Use keys for this session</button>
+            </form>
+          </details>
+          <details id="liveStart" hidden>
+            <summary>Configure a real pilot</summary>
+            <form id="liveForm">
+              <p>
+                Uses NVIDIA RFdiffusion, local ProteinMPNN and Boltz prediction.
+                Credentials come from the server environment. AF3 is handled in
+                our joint manual test.
+              </p>
+              <label
+                >Prepared target<select id="livePreparation"></select
+              ></label>
+              <div class="grid">
+                <div>
+                  <label
+                    >Initial backbones<input
+                      id="liveBackbones"
+                      type="number"
+                      min="1"
+                      max="10"
+                      value="2"
+                      required
+                  /></label>
+                  <label
+                    >Sequences per backbone<input
+                      id="liveSequences"
+                      type="number"
+                      min="1"
+                      max="4"
+                      value="2"
+                      required
+                  /></label>
+                </div>
+                <div>
+                  <label
+                    >Total compute allowance in USD<input
+                      id="liveBudget"
+                      type="number"
+                      min="0.01"
+                      max="100"
+                      step="0.01"
+                      required
+                  /></label>
+                  <p class="muted">
+                    Up to two rounds within two hours. Quote reservations
+                    persist across retries and follow-ups. In-flight predictions
+                    continue after Stop.
+                  </p>
+                </div>
+              </div>
+              <button type="button" id="preflight">
+                Check Boltz connection and estimate
+              </button>
+              <button class="primary">Start real pilot</button>
+            </form>
+          </details>
+        </section>
+        <section id="caseContext" hidden></section>
+        <section id="structureSection" hidden>
+          <h2>Reference structure</h2>
+          <p class="muted">
+            Cα backbone trace · Drag to rotate · Target in green, reference in
+            orange, target contact patch in magenta
+          </p>
+          <canvas
+            id="structure"
+            width="1000"
+            height="380"
+            aria-label="Rotatable reference structure, target contact patch highlighted"
+          ></canvas>
+          <p id="residueHint" class="muted">
+            Hover over a residue to read its deposited chain and number.
+          </p>
+        </section>
+        <section>
+          <h2>Reference evidence rounds</h2>
+          <div id="results"></div>
+        </section>
+        <section id="evidenceSection" hidden>
+          <h2>Evidence</h2>
+          <div id="evidence"></div>
+        </section>
+        <section id="adviceSection" hidden>
+          <h2>Historical reference-stage advice</h2>
+          <p class="muted">
+            Saved before scientific execution. This is not the current campaign
+            recommendation.
+          </p>
+          <div id="advice"></div>
+        </section>
+        <section id="preparationSection" hidden>
+          <h2>Prepare a design batch</h2>
+          <p class="muted">
+            Draft settings below are preserved as proposed. Executed runs retain
+            their own accepted settings and allowance.
+          </p>
+          <p class="muted">
+            Review a target-only input and proposed conditioning choices. Saving
+            a draft records zero provider submissions.
+          </p>
+          <details>
+            <summary>Construct, hotspots and batch settings</summary>
+            <form id="prepareForm">
+              <div class="grid">
+                <div>
+                  <label
+                    >Target chain<input id="designChain" maxlength="1" required
+                  /></label>
+                  <label
+                    >First author residue<input
+                      id="firstResidue"
+                      type="number"
+                      required
+                  /></label>
+                  <label
+                    >Last author residue<input
+                      id="lastResidue"
+                      type="number"
+                      required
+                  /></label>
+                  <label
+                    >Target hotspot IDs, separated by commas<input
+                      id="hotspots"
+                      required
+                  /></label>
+                  <label
+                    >Sampling seed<input
+                      id="seed"
+                      type="number"
+                      min="0"
+                      max="2147483647"
+                      required
+                  /></label>
+                </div>
+                <div>
+                  <label
+                    >Backbones<input
+                      id="backbones"
+                      type="number"
+                      min="1"
+                      max="100"
+                      required
+                  /></label>
+                  <label
+                    >Sequences per backbone<input
+                      id="sequences"
+                      type="number"
+                      min="1"
+                      max="100"
+                      required
+                  /></label>
+                  <label
+                    >Minimum binder length<input
+                      id="binderMin"
+                      type="number"
+                      min="20"
+                      max="300"
+                      required
+                  /></label>
+                  <label
+                    >Maximum binder length<input
+                      id="binderMax"
+                      type="number"
+                      min="20"
+                      max="300"
+                      required
+                  /></label>
+                  <label
+                    >Proposed live budget in USD<input
+                      id="budget"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      required
+                  /></label>
+                </div>
+              </div>
+              <button class="primary">Save design draft</button>
+            </form>
+          </details>
+          <div id="preparations"></div>
+        </section>
+        <section>
+          <div class="bar">
+            <h2>Checkpoint history</h2>
+            <button id="export">Export campaign evidence</button>
+          </div>
+          <ol class="log" id="events"></ol>
+        </section>
+      </div>
+    </div>
+    <div id="projectView" hidden>
+      <h1>Project overview</h1>
+      <p class="muted">
+        Implementation, actual execution and scientific acceptance are separate.
+      </p>
+      <div id="projectDetail"></div>
+    </div>
+    <div id="connectionView" hidden>
+      <h1>Settings</h1>
+
+      <div id="connectionHome"></div>
+    </div>
+    <div id="reviewView" hidden>
+      <h1>Build review</h1>
+      <p class="muted">
+        Each coding turn has an acceptance check, a code version and a record of
+        the checks that ran.
+      </p>
+      <div id="reviews"></div>
+    </div>
+  </main>
+  <script src="/structure.js"></script>
+  <script src="/studio.js"></script>
+  <script src="/workspace.js"></script>
+  <script src="/agents.js"></script>
+</html>

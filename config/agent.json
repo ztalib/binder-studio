@@ -1,0 +1,16 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.2",
+  "input_usd_per_million": 1.75,
+  "output_usd_per_million": 14,
+  "max_output_tokens": 4000,
+  "max_context_bytes": 52000,
+  "reservation_usd": 0.15,
+  "max_calls": 20,
+  "max_agent_cost_usd": 1.0,
+  "max_total_cost_usd": 10.0,
+  "additional_compute_requests": 6,
+  "seconds": 3600,
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5.2",
+  "reasoning_effort": "medium"
+}

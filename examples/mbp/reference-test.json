@@ -1,0 +1,15 @@
+{
+  "title": "MBP / off7 known-pair recovery",
+  "asset_sha256": "74b49c04a14a29cb76f41ed7f56fdf633e236fefb20843b30b60b86d15c370e9",
+  "target": { "chain": "B", "first": 5, "last": 373, "residues": 369 },
+  "reference": { "chain": "A", "first": 12, "last": 168, "residues": 157 },
+  "seeds": [17, 23, 42],
+  "median_dockq_min": 0.49,
+  "max_seconds": 1800,
+  "sources": [
+    "https://www.rcsb.org/structure/1SVX",
+    "https://github.com/wallnerlab/DockQ",
+    "https://api.boltz.bio/docs/api/guides/predictions/"
+  ],
+  "interpretation": "Pose recovery for the resolved deposited construct, not a new binding measurement. Missing terminal residues remain excluded. No bound-interface template or contact restraint is supplied. Target MSA is automatic; reference-binder MSA is empty, matching the design-pilot protocol. The known structure may be represented in model training. Weak/negative controls and full-construct predictions remain separate tests."
+}

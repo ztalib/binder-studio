@@ -1,0 +1,12 @@
+Binder Studio — experimental preview
+
+Project source license: MIT. See LICENSE. Third-party software, model weights, data and hosted services retain their own applicable licenses and terms.
+
+Scientific references and dependencies:
+- Public MBP/off7 coordinates: PDB 1SVX, RCSB PDB, https://www.rcsb.org/structure/1SVX . The case records source and SHA-256.
+- off7 control observations: https://pmc.ncbi.nlm.nih.gov/articles/PMC3274810/ . The case summarizes reported measurements and cites their source.
+- ProteinMPNN: https://github.com/dauparas/ProteinMPNN . Downloaded separately at a pinned revision; upstream LICENSE accompanies its code/weights. It is not vendored in this source tree.
+- RFdiffusion is accessed through the user's NVIDIA service; Boltz through the user's hosted service. Service access and model terms are separate from this code.
+- AlphaFold 3 access, weights and deployment entitlement are separate; no model weights or Google credentials are distributed.
+- Gemmi, NumPy, Biopython, SciPy, DockQ, PyTorch and Jupyter retain their respective upstream licenses. Installations use upstream packages; their source is not copied into this repository.
+- The bundled MBP structures include model predictions, not new experimental binding results. Export metadata identifies sanitization and provenance limits.

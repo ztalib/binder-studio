@@ -1,0 +1,10 @@
+{
+  "model": "boltz-2.1",
+  "samples": 3,
+  "chain_id": "A",
+  "model_options": {
+    "recycling_steps": 3,
+    "sampling_steps": 50,
+    "step_scale": 1.638
+  }
+}

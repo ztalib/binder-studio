@@ -1,0 +1,135 @@
+{
+  "objective": "Inspect the MBP reference interface and controls before designing new binders.",
+  "metadata": {
+    "title": "MBP \u00b7 reference and controls",
+    "description": "Public reference preparation from deposited coordinates and published assay evidence.",
+    "roles": [
+      {
+        "role": "Target",
+        "name": "Maltose-binding protein",
+        "chain": "B",
+        "detail": "Deposited construct has 395 residues including terminal extensions; 369 have coordinates, author IDs 5\u2013373."
+      },
+      {
+        "role": "Reference binder",
+        "name": "off7 DARPin",
+        "chain": "A",
+        "detail": "Deposited construct has 169 residues; 157 have coordinates, author IDs 12\u2013168."
+      }
+    ],
+    "controls": [
+      {
+        "name": "off7 wild type",
+        "purpose": "Published binding reference and deposited complex."
+      },
+      {
+        "name": "off7 Y81A",
+        "purpose": "Weakened binding diagnostic from the published SPR assay."
+      },
+      {
+        "name": "off7 F79A / W90A",
+        "purpose": "Assay-limited negative controls from the published SPR experiment."
+      }
+    ],
+    "context": "The source coordinate file includes water and no modeled sugar ligand. Use this deposited conformation for reference analysis. Chain B alone will supply future de novo design coordinates. Preserve author IDs, terminal extensions and missing residues when choosing the eventual construct.",
+    "outstanding": [
+      "A design construct and conditioning hotspots need explicit preparation and review. The geometric contact patch is available for inspection.",
+      "No new backbone, sequence or predicted complex has been generated in these evidence rounds.",
+      "Live generation and prediction need a configured provider and a cumulative spending limit.",
+      "Agent feedback has not run. Current follow-up advice follows the saved evidence plan.",
+      "AF3 remains a joint manual test after a shortlist exists."
+    ],
+    "sources": [
+      {
+        "label": "Deposited structure and chain identity",
+        "url": "https://www.rcsb.org/structure/1SVX"
+      },
+      {
+        "label": "Control measurements and assay conditions",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274810/"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "path": "1svx.pdb",
+      "sha256": "74b49c04a14a29cb76f41ed7f56fdf633e236fefb20843b30b60b86d15c370e9",
+      "source": "https://files.rcsb.org/download/1SVX.pdb"
+    }
+  ],
+  "evidence": {
+    "1svx-construct": {
+      "title": "Reference construct and residue map",
+      "operation": "coordinate_inventory",
+      "source": "https://www.rcsb.org/structure/1SVX",
+      "asset": "74b49c04a14a29cb76f41ed7f56fdf633e236fefb20843b30b60b86d15c370e9",
+      "target_chain": "B",
+      "reference_chain": "A"
+    },
+    "1svx-interface": {
+      "title": "Target-side reference contact patch",
+      "operation": "interface_contacts",
+      "source": "https://www.rcsb.org/structure/1SVX",
+      "asset": "74b49c04a14a29cb76f41ed7f56fdf633e236fefb20843b30b60b86d15c370e9",
+      "target_chain": "B",
+      "reference_chain": "A",
+      "cutoff_angstrom": 5.0
+    },
+    "off7-spr": {
+      "title": "Published control measurements",
+      "operation": "published_observation",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274810/",
+      "summary": "Cheung et al. measured immobilized biotinylated MBP binding by SPR using 2\u20131000 nM off7 variants. The buffer was HBS-P, pH 7.4. These literature results describe their assay and constructs. Mutant structure predictions remain unassessed.",
+      "measurements": [
+        {
+          "control": "off7 wild type",
+          "observation": "Kd 7.7 \u00b1 0.6 nM",
+          "method": "SPR, Table 1"
+        },
+        {
+          "control": "off7 Y81A",
+          "observation": "Kd 1614 \u00b1 280 nM",
+          "method": "SPR, Table 1"
+        },
+        {
+          "control": "off7 F79A / W90A",
+          "observation": "Response below 5 RU at concentrations up to 1 \u03bcM",
+          "method": "SPR detection limit, Table 1"
+        }
+      ]
+    }
+  },
+  "rounds": [
+    {
+      "label": "Map the deposited reference",
+      "reason": "Verify both chain roles and measure the target-side contact patch from the saved complex.",
+      "records": [
+        "1svx-construct",
+        "1svx-interface"
+      ]
+    },
+    {
+      "label": "Review controls against the patch",
+      "reason": "Reuse the geometric patch and add the published control measurements before preparing any new design.",
+      "records": [
+        "1svx-interface",
+        "off7-spr"
+      ]
+    }
+  ],
+  "design_defaults": {
+    "chain": "B",
+    "first_residue": 5,
+    "last_residue": 373,
+    "hotspots": [
+      "137",
+      "200"
+    ],
+    "backbones": 10,
+    "sequences_per_backbone": 4,
+    "binder_min_length": 60,
+    "binder_max_length": 100,
+    "seed": 17,
+    "max_cost_usd": 0
+  }
+}

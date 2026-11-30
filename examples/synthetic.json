@@ -1,0 +1,8 @@
+{
+  "objective": "Trace saved examples through a first round and one follow-up.",
+  "rounds": [
+    {"label": "Inspect the first pair", "reason": "Establish a baseline from two saved examples.", "records": ["sample-01", "sample-02"]},
+    {"label": "Compare one additional example", "reason": "Reuse the first example and add one observation.", "records": ["sample-01", "sample-03"]},
+    {"label": "Inspect another example", "reason": "Exercise the round boundary if a third turn is allowed.", "records": ["sample-04"]}
+  ]
+}

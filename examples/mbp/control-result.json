@@ -1,0 +1,225 @@
+{
+  "id": "f013347cbce5482796b5550e0102108c",
+  "parent_run_id": "a2fb8613d06c4c8aa39503c02e4a4ad8",
+  "campaign_id": "1501ce92497f474e88195c2ae5c1deff",
+  "kind": "reference_control",
+  "status": "completed",
+  "reason": "Known-pair control complete: 3 predictions, median DockQ 0.942. No new binding measurement.",
+  "protocol": {
+    "title": "MBP / off7 known-pair recovery",
+    "asset_sha256": "74b49c04a14a29cb76f41ed7f56fdf633e236fefb20843b30b60b86d15c370e9",
+    "target": {
+      "chain": "B",
+      "first": 5,
+      "last": 373,
+      "residues": 369
+    },
+    "reference": {
+      "chain": "A",
+      "first": 12,
+      "last": 168,
+      "residues": 157
+    },
+    "seeds": [
+      17,
+      23,
+      42
+    ],
+    "median_dockq_min": 0.49,
+    "max_seconds": 1800,
+    "sources": [
+      "https://www.rcsb.org/structure/1SVX",
+      "https://github.com/wallnerlab/DockQ",
+      "https://api.boltz.bio/docs/api/guides/predictions/"
+    ],
+    "interpretation": "Pose recovery for the resolved deposited construct, not a new binding measurement. Missing terminal residues remain excluded. No bound-interface template or contact restraint is supplied. Target MSA is automatic; reference-binder MSA is empty, matching the design-pilot protocol. The known structure may be represented in model training. Weak/negative controls and full-construct predictions remain separate tests."
+  },
+  "protocol_fingerprint": "be284f9b7556c5759b300316150af33c0b776c002443cb0d866d9e6400fd51ff",
+  "median_dockq": 0.9419694869269809,
+  "verdict": "Reference pose recovered",
+  "remote_requests": 12,
+  "reserved_usd": 1.0,
+  "prior_remote_requests": 9,
+  "prior_reserved_usd": 0.4,
+  "created_at": 1795933124.44628,
+  "deadline": 1795934924.3994298,
+  "evidence_kind": "Actual Boltz predictions scored against deposited coordinates; no new assay measurement",
+  "implementation_commit": "669e7be",
+  "samples": [
+    {
+      "seed": 17,
+      "prediction_id": "sab_pred_ioLUyqWoptp2wLXzWOya",
+      "measurements": {
+        "binder_backbone_rmsd_angstrom": 0.5564506464344646,
+        "target_aligned_pose_rmsd_angstrom": 0.7746586641899335,
+        "target_alignment_rmsd_angstrom": 0.5303472073134177,
+        "target_contact_residues": [
+          "133",
+          "134",
+          "136",
+          "137",
+          "140",
+          "193",
+          "196",
+          "197",
+          "199",
+          "200",
+          "201",
+          "202",
+          "203",
+          "205",
+          "207",
+          "350",
+          "351",
+          "352",
+          "353"
+        ],
+        "hotspot_hits": [
+          "137",
+          "200"
+        ],
+        "dockq": 0.9530144972311122,
+        "dockq_version": "2.1.3",
+        "native_contact_fraction": 0.9523809523809523,
+        "interface_rmsd_angstrom": 0.4574830889033259,
+        "ligand_rmsd_angstrom": 0.774562174813369,
+        "chain_map": {
+          "A": "A",
+          "B": "B"
+        }
+      },
+      "confidence": {
+        "structure_confidence": 0.8509576916694641,
+        "ptm": 0.7887049913406372,
+        "iptm": 0.37946617603302,
+        "ligand_iptm": 0,
+        "protein_iptm": 0.37946617603302,
+        "complex_plddt": 0.9688305258750916,
+        "complex_iplddt": 0.9626443386077881,
+        "complex_pde": 0.4904422163963318,
+        "complex_ipde": 9.40405559539795
+      },
+      "artifact_sha256": {
+        "request.json": "8c36c8277ab82c71e20615972c4807e4a2847d97d42722ba3e72919ed1e57865",
+        "response.json": "2c1c07f06fd917d2d9e0435536d0ee66f647a95b96044407273919e52fdb7a42",
+        "predicted.cif": "498f42c07537e32700844278a81d4e7b9be37164bc98a33d03eeb29dfdc49f52"
+      }
+    },
+    {
+      "seed": 23,
+      "prediction_id": "sab_pred_nre7LMau4SWm4Nr5598j",
+      "measurements": {
+        "binder_backbone_rmsd_angstrom": 0.4994758916799313,
+        "target_aligned_pose_rmsd_angstrom": 1.7814254400478098,
+        "target_alignment_rmsd_angstrom": 0.6490461997065505,
+        "target_contact_residues": [
+          "133",
+          "134",
+          "136",
+          "137",
+          "140",
+          "196",
+          "197",
+          "199",
+          "200",
+          "201",
+          "202",
+          "203",
+          "205",
+          "207",
+          "350",
+          "351",
+          "352",
+          "353"
+        ],
+        "hotspot_hits": [
+          "137",
+          "200"
+        ],
+        "dockq": 0.9216332868197396,
+        "dockq_version": "2.1.3",
+        "native_contact_fraction": 0.9047619047619048,
+        "interface_rmsd_angstrom": 0.4931372497270045,
+        "ligand_rmsd_angstrom": 1.7868756658750289,
+        "chain_map": {
+          "A": "A",
+          "B": "B"
+        }
+      },
+      "confidence": {
+        "structure_confidence": 0.8427101373672485,
+        "ptm": 0.7801460027694702,
+        "iptm": 0.34936416149139404,
+        "ligand_iptm": 0,
+        "protein_iptm": 0.34936416149139404,
+        "complex_plddt": 0.9660465717315674,
+        "complex_iplddt": 0.9575467705726624,
+        "complex_pde": 0.49018973112106323,
+        "complex_ipde": 9.648940086364746
+      },
+      "artifact_sha256": {
+        "request.json": "b76322443c2f1216eff969fceaa3ca21b42a6ed4d889bb706be9f3f94c10ef66",
+        "response.json": "3ca5a2f4f5c62d53e668915e79c3458daabe163455c1019a21ae6e590f03282d",
+        "predicted.cif": "6a9edff34b5787226c2516b196072ebce20ac4d5cee83ec58dccec1ecb5551ff"
+      }
+    },
+    {
+      "seed": 42,
+      "prediction_id": "sab_pred_H5I3ZQmSllpJPD7FGxOa",
+      "measurements": {
+        "binder_backbone_rmsd_angstrom": 0.4476138818639175,
+        "target_aligned_pose_rmsd_angstrom": 1.4152277383047907,
+        "target_alignment_rmsd_angstrom": 0.6351978238137749,
+        "target_contact_residues": [
+          "133",
+          "134",
+          "136",
+          "137",
+          "140",
+          "196",
+          "197",
+          "199",
+          "200",
+          "201",
+          "202",
+          "203",
+          "205",
+          "207",
+          "350",
+          "351",
+          "352",
+          "353"
+        ],
+        "hotspot_hits": [
+          "137",
+          "200"
+        ],
+        "dockq": 0.9419694869269809,
+        "dockq_version": "2.1.3",
+        "native_contact_fraction": 0.9285714285714286,
+        "interface_rmsd_angstrom": 0.4281258301104379,
+        "ligand_rmsd_angstrom": 1.4249759741528996,
+        "chain_map": {
+          "A": "A",
+          "B": "B"
+        }
+      },
+      "confidence": {
+        "structure_confidence": 0.8625617027282715,
+        "ptm": 0.8111217021942139,
+        "iptm": 0.45138102769851685,
+        "ligand_iptm": 0,
+        "protein_iptm": 0.45138102769851685,
+        "complex_plddt": 0.9653568267822266,
+        "complex_iplddt": 0.9596167802810669,
+        "complex_pde": 0.463364839553833,
+        "complex_ipde": 8.252833366394043
+      },
+      "artifact_sha256": {
+        "request.json": "96e8216bd9030ff516fcbec461d5d4b02b876581ba68d48100882b66d84d0b9a",
+        "response.json": "881e5dd3790ab90a59503f9a42ec4fc3507112ddba13e7743515f492a136a3da",
+        "predicted.cif": "4a7f710b4ea0b50fc0d55150ffa67c1a70f95a6fe998e81bd1a8c89c626f30ae"
+      }
+    }
+  ]
+}

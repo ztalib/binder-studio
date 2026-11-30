@@ -1,0 +1,14 @@
+.studio/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.venv/
+.env
+.env.*
+!.env.example
+.studio-*/
+.venv-*/
+.ruff_cache/
+release-check/

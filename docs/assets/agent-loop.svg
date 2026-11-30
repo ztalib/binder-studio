@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1190" viewBox="0 0 1440 1190" role="img" aria-labelledby="title desc">
+<title id="title">Binder Studio: an evidence-driven agent loop</title><desc id="desc">A researcher approves a plan proposed and audited by an AI adviser. The campaign engine runs NVIDIA RFdiffusion, local ProteinMPNN and Boltz, records results and returns them for review. AlphaFold 3 is optional and separately enabled.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#64818a"/></marker></defs>
+<rect width="1440" height="1190" rx="22" fill="#f5f8fa"/>
+<style>text {font-family:Arial,Helvetica,sans-serif;fill:#17343e} .title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#536c75}.head{font-size:23px;font-weight:700}.body{font-size:18px;fill:#385660}.small{font-size:16px;fill:#536c75}.label{font-size:16px;font-weight:700;letter-spacing:1px;fill:#147d84}</style>
+
+
+
+<text x="64" y="70" class="label">BINDER STUDIO / HOW THE LOOP WORKS</text>
+<text x="64" y="122" class="title">From a proposed experiment to an inspectable decision</text>
+<text x="64" y="160" class="sub">One campaign engine. Two interfaces. Every round retains its inputs, evidence and limits.</text>
+<rect x="64" y="205" width="390" height="145" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
+<text x="88" y="243" class="head">Researcher · UI or notebook</text>
+<text x="88" y="275" class="body">Set target, controls and limits</text>
+<text x="88" y="302" class="body">Inspect evidence; approve one plan</text>
+<text x="88" y="329" class="body">Continue, revise or stop</text>
+<rect x="528" y="205" width="848" height="145" rx="16" fill="#f1edfc" stroke="#c9bceb" stroke-width="2"/>
+<text x="552" y="243" class="head">AI adviser · propose, audit, review</text>
+<text x="552" y="275" class="body">Reads supplied sources and saved scientific evidence</text>
+<text x="552" y="302" class="body">Proposes exact settings and a testable next experiment</text>
+<text x="552" y="329" class="body">A separate audit checks the proposal before it becomes actionable</text>
+<rect x="454" y="253.5" width="74" height="3" fill="#64818a"/>
+<polygon points="528,255 516,250 516,260" fill="#64818a"/>
+<text x="465" y="242" class="small">ask</text>
+<rect x="454" y="313.5" width="74" height="3" fill="#64818a"/>
+<polygon points="454,315 466,320 466,310" fill="#64818a"/>
+<text x="460" y="340" class="small">plan</text>
+<rect x="298" y="415" width="844" height="142" rx="16" fill="#e4f4f3" stroke="#77b9b6" stroke-width="2"/>
+<text x="322" y="453" class="head">Campaign engine · execution authority</text>
+<text x="322" y="485" class="body">Validate the approved plan · reserve budget · freeze case settings</text>
+<text x="322" y="512" class="body">Submit bounded jobs · retain request identity · recover interrupted work</text>
+<text x="322" y="539" class="body">Both interfaces use these same operations and saved records</text>
+<rect x="258.5" y="350" width="3" height="36" fill="#64818a"/>
+<rect x="260" y="384.5" width="280" height="3" fill="#64818a"/>
+<rect x="538.5" y="386" width="3" height="29" fill="#64818a"/>
+<polygon points="540,415 545,403 535,403" fill="#64818a"/>
+<text x="274" y="380" class="small">explicit approval</text>
+<rect x="1142" y="1058.5" width="266" height="3" fill="#64818a"/>
+<rect x="1406.5" y="390" width="3" height="670" fill="#64818a"/>
+<rect x="952" y="388.5" width="456" height="3" fill="#64818a"/>
+<rect x="950.5" y="350" width="3" height="40" fill="#64818a"/>
+<polygon points="952,350 947,362 957,362" fill="#64818a"/>
+<rect x="64" y="640" width="290" height="130" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
+<text x="88" y="678" class="head">NVIDIA · RFdiffusion</text>
+<text x="88" y="710" class="body">Generate binder backbones</text>
+<text x="88" y="737" class="body">Condition on target/hotspots</text>
+<rect x="390" y="640" width="290" height="130" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
+<text x="414" y="678" class="head">Local · ProteinMPNN</text>
+<text x="414" y="710" class="body">Design amino-acid sequences</text>
+<text x="414" y="737" class="body">Keep backbone provenance</text>
+<rect x="716" y="640" width="334" height="130" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
+<text x="740" y="678" class="head">Boltz</text>
+<text x="740" y="710" class="body">Predict binder folding</text>
+<text x="740" y="737" class="body">Predict target–binder complexes</text>
+<rect x="718.5" y="557" width="3" height="46" fill="#64818a"/>
+<rect x="209" y="601.5" width="511" height="3" fill="#64818a"/>
+<rect x="207.5" y="603" width="3" height="37" fill="#64818a"/>
+<polygon points="209,640 214,628 204,628" fill="#64818a"/>
+<text x="322" y="592" class="small">approved scientific execution</text>
+<rect x="354" y="703.5" width="36" height="3" fill="#64818a"/>
+<polygon points="390,705 378,700 378,710" fill="#64818a"/>
+<rect x="680" y="703.5" width="36" height="3" fill="#64818a"/>
+<polygon points="716,705 704,700 704,710" fill="#64818a"/>
+<rect x="1086" y="640" width="290" height="130" rx="16" fill="#fbf5e6" stroke="#dbbd75" stroke-width="2"/>
+<text x="1110" y="678" class="head">Optional · AlphaFold 3</text>
+<text x="1110" y="710" class="body">Separate enablement</text>
+<text x="1110" y="737" class="body">Prediction and lifecycle checks</text>
+<rect x="1050" y="703.5" width="7" height="3" fill="#64818a"/>
+<rect x="1062" y="703.5" width="7" height="3" fill="#64818a"/>
+<rect x="1074" y="703.5" width="7" height="3" fill="#64818a"/>
+<polygon points="1086,705 1074,700 1074,710" fill="#64818a"/>
+<rect x="64" y="830" width="614" height="137" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
+<text x="88" y="868" class="head">Assess candidates against the frozen case</text>
+<text x="88" y="900" class="body">Folding and site-placement checks; explicit pass / reject / hold</text>
+<text x="88" y="927" class="body">Occlusion and target panels only when the case supplies them</text>
+<text x="88" y="954" class="body">Retain raw measurements, controls and missing evidence</text>
+<rect x="881.5" y="770" width="3" height="30" fill="#64818a"/>
+<rect x="371" y="798.5" width="512" height="3" fill="#64818a"/>
+<rect x="369.5" y="800" width="3" height="30" fill="#64818a"/>
+<polygon points="371,830 376,818 366,818" fill="#64818a"/>
+<rect x="744" y="830" width="632" height="137" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
+<text x="768" y="868" class="head">Saved evidence · one shared workspace</text>
+<text x="768" y="900" class="body">Structures · sequences · all samples · stage decisions</text>
+<text x="768" y="927" class="body">Settings · source hashes · reservations · request receipts</text>
+<text x="768" y="954" class="body">UI and notebook inspect the same campaign</text>
+<rect x="678" y="898.5" width="66" height="3" fill="#64818a"/>
+<polygon points="744,900 732,895 732,905" fill="#64818a"/>
+<rect x="1229.5" y="770" width="3" height="7" fill="#64818a"/>
+<rect x="1229.5" y="782" width="3" height="7" fill="#64818a"/>
+<rect x="1229.5" y="794" width="3" height="7" fill="#64818a"/>
+<rect x="1229.5" y="806" width="3" height="7" fill="#64818a"/>
+<rect x="1229.5" y="818" width="3" height="7" fill="#64818a"/>
+<polygon points="1231,830 1236,818 1226,818" fill="#64818a"/>
+<rect x="298" y="1004" width="844" height="112" rx="16" fill="#f1edfc" stroke="#c9bceb" stroke-width="2"/>
+<text x="322" y="1042" class="head">Review → propose the next experiment</text>
+<text x="322" y="1074" class="body">Results return to the adviser and researcher; a recommendation does not</text>
+<text x="322" y="1101" class="body">authorize another round. New execution needs explicit approval.</text>
+<rect x="1058.5" y="967" width="3" height="19" fill="#64818a"/>
+<rect x="1000" y="984.5" width="60" height="3" fill="#64818a"/>
+<rect x="998.5" y="986" width="3" height="18" fill="#64818a"/>
+<polygon points="1000,1004 1005,992 995,992" fill="#64818a"/>
+<rect x="32" y="1058.5" width="266" height="3" fill="#64818a"/>
+<rect x="30.5" y="277" width="3" height="783" fill="#64818a"/>
+<rect x="32" y="275.5" width="32" height="3" fill="#64818a"/>
+<polygon points="64,277 52,272 52,282" fill="#64818a"/>
+<text x="64" y="1160" class="small">MBP demo: actual saved results, read-only, no API keys. AF3 is optional; panel discovery remains incomplete.</text>
+</svg>

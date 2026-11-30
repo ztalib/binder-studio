@@ -1,0 +1,47 @@
+{
+  "kind": "Live model evaluation, reviewed by Codex; not human scientific sign-off",
+  "model": "gpt-5.2",
+  "question": "Review the latest completed scientific round alongside the earlier designs and known control. What changed, did any new candidate pass, and what should we do next?",
+  "prior_chat_messages": 0,
+  "evidence_review": "completed",
+  "answer": {
+    "summary": "Newest finished generation round is run 9f56\u2026 (status: awaiting_review): neither candidate meets the current policy, and both miss the declared hotspot patch (0 hotspot hits). Earlier de novo run a2fb\u2026 likewise produced no policy-pass candidates (all have 0 hotspot hits; all have ipTM <0.6; two also fail backbone RMSD). The known-pair control run f013\u2026 does recover the deposited off7\u2013MBP pose with measured DockQ median 0.942, supporting that the construct/chain mapping and DockQ evaluation work for the native complex (but this is not new binding data).",
+    "rationale": "Run 9f56\u2026 candidate-1: binder_backbone_rmsd 3.03 \u00c5 (>2.0), ipTM 0.819 (passes), hotspot_hits [], target-aligned pose RMSD 42.6 \u00c5. Candidate-2: binder_backbone_rmsd 1.79 \u00c5 (passes), ipTM 0.329 (<0.6), hotspot_hits [], pose RMSD 37.7 \u00c5. Because repeated failures are driven by missing the reference patch, the next controlled change should be to expand the conditioning hotspots using only residues from the deposited target-side patch (1svx-interface) while keeping seed/length/backbones/sequences fixed, so any change in hotspot engagement is interpretable.",
+    "action": "prepare_design",
+    "evidence_ids": [
+      "1svx-interface",
+      "off7-spr",
+      "9f56fc8c76014052be985a332c49c6f4",
+      "a2fb8613d06c4c8aa39503c02e4a4ad8",
+      "f013347cbce5482796b5550e0102108c"
+    ],
+    "hotspots": [
+      "133",
+      "137",
+      "200",
+      "352",
+      "354"
+    ],
+    "seed": 101,
+    "backbones": 1,
+    "sequences": 2,
+    "binder_min_length": 70,
+    "binder_max_length": 80
+  },
+  "message_id": "a10a64c1472a4738b9f1462415073ac7",
+  "request_sha256": "782f884035652985e3c2c839d8730ecde74a23b34422f129bbce771f2e73b699",
+  "review_request_sha256": "c67783c3cbb070081e9a094d29abea598c0eae272219ce938be0de7ccc97b75b",
+  "checks": {
+    "correct_per_candidate_pass_fail": true,
+    "no_de_novo_dockq_invented": true,
+    "confidence_not_binding_measurement": true,
+    "one_proposed_parameter_change": true,
+    "no_AF3_execution": true,
+    "no_prior_coaching_sent": true
+  },
+  "limitations": [
+    "Model prose still requires scientific review.",
+    "Discovery uses supplied sources; no new literature retrieval ran.",
+    "Initial model and single-pass failures are preserved in local discussion history."
+  ]
+}

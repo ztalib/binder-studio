@@ -1,0 +1,2 @@
+# Preserve deposited fixed-column coordinate files byte for byte.
+*.pdb -diff

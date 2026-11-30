@@ -1,0 +1,10 @@
+{
+  "title": "MBP / off7 single-seed AF3 smoke test",
+  "reference_protocol": "reference-test.json",
+  "seed": 17,
+  "num_diffusion_samples": 1,
+  "num_recycles": 10,
+  "hotspots": ["137", "200"],
+  "dockq_min": 0.49,
+  "interpretation": "One retained model tests the AF3 infrastructure and known-pair pose recovery. It is not a multi-seed calibration, de novo design acceptance, or a physical binding result. Use the same resolved target/reference constructs as the Boltz control. No bound-interface template or restraint is supplied. Target MSA is automatic; reference binder MSA and both template lists are empty."
+}
