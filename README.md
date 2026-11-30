@@ -26,7 +26,7 @@ If you already cloned the repository, start with the environment commands inside
 ## Open a new workspace
 
 ```sh
-python -m binder_studio.web --workspace .studio-live --port 8766
+./run.sh new
 ```
 
 Open **http://127.0.0.1:8766**. On first use, Studio creates an empty workspace at `.studio-live`. Choose **New campaign** to start your own experiment. Opening the empty workspace requires no API keys. Before asking the adviser or running predictions, follow [configuration](docs/configuration.md) and [the live walkthrough](docs/running-campaigns.md) for credentials, provider dependencies and budget approval.
@@ -39,30 +39,30 @@ Stop the server with **Control+C**. To reopen it later, run these commands from 
 
 ```sh
 source .venv/bin/activate
-python -m binder_studio.web --workspace .studio-live --port 8766
+./run.sh new
 ```
 
-The workspace path determines what you open. Reusing `.studio-live` resumes its saved campaigns. For another empty workspace, choose an unused path, for example `--workspace .studio-project-2`.
+`./run.sh new` creates `.studio-live` on first use and reopens it on subsequent visits. For another empty workspace, use `./run.sh new --workspace .studio-project-2` with an unused path. Both modes accept `--port 8767` to use another port. The script uses the checkout’s `.venv` when available. Refresh the browser after switching workspaces.
 
 ## Explore the saved MBP demo
 
 The demo is an optional, read-only workspace with saved results. Exploring it requires no API keys or paid compute. Stop any UI server already using port 8766 before switching workspaces.
 
-### First-time demo import — run once
+### Open the demo
 
 From the checkout root, with the environment active:
 
 ```sh
-python -m binder_studio.demo --workspace .studio-demo && python -m binder_studio.web --workspace .studio-demo --port 8766
+./run.sh demo
 ```
 
-The server starts only after a successful import. The destination must be new or empty. If you see **“Choose a new empty workspace”**, that directory already contains files. For a previously imported demo, use the reopening command below. For another clean import, choose an unused path and use that same path for both commands.
+The launcher imports the demo on first use and reopens it on subsequent visits. Existing unrelated folders are rejected. To import another copy, use `./run.sh demo --workspace .studio-demo-2` with an unused path.
 
 ### Reopen an imported demo
 
 ```sh
 source .venv/bin/activate
-python -m binder_studio.web --workspace .studio-demo --port 8766
+./run.sh demo
 ```
 
 Open **http://127.0.0.1:8766**. Confirm the read-only demo banner, choose the saved MBP campaign, then **Review**. Inspect round 6, candidate 2, and **View protein**. Earlier rounds and controls remain available.

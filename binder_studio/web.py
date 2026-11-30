@@ -130,8 +130,11 @@ def handler(store, workspace, example, cases_dir=None):
                 from .analysis import latest
 
                 key = route.rsplit("/", 1)[1]
-                store.get(key)
-                return self.send(200, latest(agents, key))
+                try:
+                    store.get(key)
+                    return self.send(200, latest(agents, key))
+                except ValueError as exc:
+                    return self.send(404, {"error": str(exc)})
             if route.startswith("/api/agents/"):
                 try:
                     state = agents.view(route.rsplit("/", 1)[1])
@@ -162,8 +165,11 @@ def handler(store, workspace, example, cases_dir=None):
                 from .af3_records import records
 
                 key = route.rsplit("/", 1)[1]
-                store.get(key)
-                return self.send(200, records(workspace, key))
+                try:
+                    store.get(key)
+                    return self.send(200, records(workspace, key))
+                except ValueError as exc:
+                    return self.send(404, {"error": str(exc)})
             if route.startswith("/api/af3-file/"):
                 from .af3_records import artifact
 

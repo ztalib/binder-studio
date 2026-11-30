@@ -15,6 +15,7 @@ let current = null,
 let catalogue = [],
   draftCase = null,
   evidenceVersion = "";
+let workspaceReloadPending = false;
 async function api(path, data) {
   const options = data
     ? {
@@ -25,7 +26,13 @@ async function api(path, data) {
     : {};
   const response = await fetch(path, options),
     result = await response.json();
-  if (!response.ok) throw Error(result.error);
+  if (!response.ok) {
+    if (!data && response.status === 404 && result.error === "Unknown campaign." && !workspaceReloadPending) {
+      workspaceReloadPending = true;
+      window.location.reload();
+    }
+    throw Error(result.error);
+  }
   return result;
 }
 function notice(error) {
