@@ -181,9 +181,9 @@ const shell = document.createElement("div");
 shell.className = "workflow-layout";
 shell.innerHTML = `<aside class="workflow-rail"><nav id="workflowNav" aria-label="Campaign workflow">
 <button data-step="setup">1 · Campaign brief</button><button data-step="discover">2 · Target</button><button data-step="plan">3 · Design plan</button><button data-step="run">4 · Run</button>
-<details id="stageProgress"><summary>Scientific stages</summary><ol id="innerLoop" aria-label="Scientific stages"></ol></details>
 <button data-step="review">5 · Results</button><small class="return-loop">↳ Next round → Design plan</small></nav></aside>
 <div class="workflow-content"><header class="workflow-heading"><p id="workflowLocation" class="muted"></p><h2 id="workflowTitle"></h2><p id="workflowPurpose"></p></header><p id="campaignStatus" class="campaign-status" role="status"></p>
+<details id="stageProgress"><summary>Scientific stages</summary><ol id="innerLoop" aria-label="Scientific stages"></ol></details>
 <div id="panel-setup" hidden><section><h3>Campaign objective</h3><p id="savedObjective"></p><div data-readiness></div><button data-step="discover" class="primary">Continue to Target</button></section></div>
 <div id="panel-discover" hidden><section id="discoveryIntro"><h3>Target structure</h3><form id="targetImportForm" hidden><p>Import the structure you want to design against. This downloads public coordinates and calculates exposed residues; it makes no paid model calls.</p><label>Target PDB ID<input id="targetPdb" placeholder="For example, 1ABC" maxlength="4" required></label><label>Protein chain<input id="targetChain" placeholder="Leave blank if there is only one protein chain" maxlength="1"></label><p>The first PDB ID in your brief is suggested. Confirm it is your primary target, not a backup or comparison.</p><button class="primary" id="importTarget">Import target structure</button><p id="targetImportStatus" role="status"></p></form><button id="loadEvidence" class="primary">Load case evidence</button><p id="referenceStatus"></p><div id="discoveryChatHome"><button class="primary" data-recommend id="discoverRecommend" hidden>Analyze target</button><button class="text-button" data-discuss>Discuss</button><p id="discoveryDecisionStatus" role="status"></p></div></section><details id="targetEvidence"><summary>Inspect sources</summary><div id="discoveryEvidence"></div></details></div>
 <div id="panel-plan" hidden><section id="planPreview"><h3>Prepare an experiment</h3><p>Import a structure in Target to prepare your first design plan.</p><button data-step="discover">Go to Target</button></section><div id="planAllowances"></div><details id="manualPreparation"><summary>Manual preparation</summary></details></div>
@@ -740,7 +740,9 @@ window.renderWorkspace = (state, runs) => {
         .join(
           "",
         )}<li><strong>Assessment</strong><span>${designRun.candidates.filter((c) => c.assessment).length} / ${Math.max(designRun.candidates.length, designRun.initial_backbones * designRun.round * designRun.sequences_per_backbone)} planned assessments</span></li></ol>${designRun.status === "running" ? `<button data-run-stop="${designRun.id}">Stop further submissions</button><p class="muted">Already submitted work may finish; its evidence is retained.</p>` : `<button data-step="review" class="primary">View results</button>`}`
-    : '<h2>No design batch has started</h2><p>Preview a proposed plan before starting a round.</p><button data-step="plan">Open plan</button>';
+    : window.agentState?.campaign_id === current?.id && window.agentState?.decision_options?.run_design?.current
+      ? '<h2>Your design plan is ready</h2><p>Review and approve it in Design plan to start the first round. Progress appears here once it runs.</p><button data-step="plan" class="primary">Review plan →</button>'
+      : '<h2>No design batch has started</h2><p>Prepare a design plan before starting a round. Progress appears here once it runs.</p><button data-step="plan" class="primary">Open Design plan</button>';
   const inner = $("runProgress").querySelector(".generation-steps");
   const progressByName = {};
   if (inner) {
@@ -776,7 +778,7 @@ window.renderWorkspace = (state, runs) => {
   $("innerLoop").innerHTML = pipelineStages
     .map(
       ([name]) =>
-        `<li><strong>${name}</strong><span>${progressByName[name] || "Not run"}</span></li>`,
+        `<li${progressByName[name] ? ' class="has-progress"' : ""}><strong>${name}</strong><span>${progressByName[name] || "Not run"}</span></li>`,
     )
     .join("");
   if (

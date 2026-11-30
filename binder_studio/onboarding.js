@@ -16,11 +16,14 @@ window.renderNavigation = () => {
   const latest = scientificRuns.find(r => r.kind !== "reference_control");
   document.querySelector(".return-loop").hidden = !latest;
   const complete = {setup: !!current, discover: hasTarget && planReady, plan: !!latest, run: !!latest && ["awaiting_review", "completed"].includes(latest.status), review: false};
+  let nextShown = false;
   for (const b of document.querySelectorAll('#workflowNav > button[data-step]')) {
     const step = b.dataset.step;
     const attention = step === "plan" && planReady && window.readinessState && !window.readinessState.ready;
-    const state = attention ? "Needs setup" : step === workflowStep ? "Current" : complete[step] ? "Complete" : "Next";
-    b.innerHTML = `<span>${workflowLabels[step][0]}</span><small>${state}</small>`;
+    let state = attention ? "Needs setup" : step === workflowStep ? "Current" : complete[step] ? "Complete" : nextShown ? "Not started" : "Next";
+    if (!complete[step] && step !== workflowStep) nextShown = true;
+    b.dataset.state = state.toLowerCase().replace(" ", "-");
+    b.innerHTML = `<span>${workflowLabels[step][0]}</span><small>${state === "Complete" ? "✓ Complete" : state}</small>`;
     b.setAttribute("aria-current", step === workflowStep ? "step" : "false");
   }
 };

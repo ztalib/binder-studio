@@ -1121,3 +1121,107 @@ dialog::backdrop {
 .readiness-card li { margin: .3rem 0; }
 .readiness-card pre { white-space: pre-wrap; padding: .7rem; background: #e9eee6; }
 .campaign-budget { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1rem; }
+
+/* Workflow page polish: plain page heading, readable step states, stage pipeline in the main column. */
+.workflow-content { max-width: 880px; }
+.workflow-heading {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0 0 18px;
+}
+.workflow-heading #workflowLocation { font-size: 13px; margin: 0; }
+.workflow-heading h2 { font-size: 30px; line-height: 1.2; margin: 4px 0 6px; }
+.workflow-heading #workflowPurpose { color: var(--soft); margin: 0; }
+.campaign-status:not(:empty) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--green);
+  background: #e8efe4;
+  border-radius: 999px;
+}
+.campaign-status:not(:empty)::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#workflowNav > button small { font-size: 12px; opacity: 1; color: var(--soft); }
+#workflowNav > button[data-state="complete"] small { color: var(--green); }
+#workflowNav > button[data-state="next"] small { color: var(--ink); font-weight: 600; }
+#workflowNav > button[data-state="not-started"] { opacity: 0.7; }
+#workflowNav > button[data-state="needs-setup"] small { color: #8a5a17; font-weight: 600; }
+#workflowNav > button:hover:not([aria-current="step"]) { background: #eef2ea; }
+
+/* Campaign picker reads as a context switcher, not a form field. */
+#history { font-size: 16px; padding: 8px 32px 8px 12px; max-width: 520px; }
+
+/* One disclosure style everywhere in the workflow. */
+.workflow-layout summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.workflow-layout summary::-webkit-details-marker { display: none; }
+.workflow-layout summary::before {
+  content: "›";
+  display: inline-block;
+  width: 10px;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+.workflow-layout details[open] > summary::before { transform: rotate(90deg); }
+
+/* Scientific stages as a wrapping pipeline of chips. */
+#stageProgress {
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#stageProgress > summary { font-size: 14px; }
+#innerLoop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px 22px;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+#innerLoop li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfaf5;
+}
+#innerLoop li + li::before {
+  content: "→";
+  position: absolute;
+  left: -17px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9fae9f;
+  font-size: 13px;
+  margin: 0;
+}
+#innerLoop strong { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+#innerLoop span { display: block; float: none; margin: 0; font-size: 12px; color: var(--soft); white-space: nowrap; }
+#innerLoop li.has-progress { border-color: #a9c6b0; background: #f0f6ee; }
+#innerLoop li.has-progress span { color: var(--green); font-weight: 600; }
+@media (max-width: 560px) {
+  #innerLoop { gap: 6px 18px; }
+  #innerLoop span { display: block; }
+}
+
+/* Run empty state: one clear action. */
+#runProgress > h2:first-child { margin-bottom: 6px; }
+#runProgress > p { color: var(--soft); }
