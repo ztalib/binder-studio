@@ -75,6 +75,10 @@ def main():
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.goto(url)
                 page.locator("#demoBanner").wait_for(state="visible")
+                # Imported historical target evidence stays complete even when its next proposal is stale.
+                page.locator(
+                    '#workflowNav > button[data-step="discover"][data-state="complete"]'
+                ).wait_for()
                 runs = page.evaluate(
                     "async key => (await fetch('/api/live/'+key)).json()",
                     manifest["campaign_id"],

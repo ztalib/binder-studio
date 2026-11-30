@@ -15,7 +15,7 @@ window.renderNavigation = () => {
   const planReady = window.agentState?.campaign_id === current?.id && window.agentState?.decision_options?.run_design?.current;
   const latest = scientificRuns.find(r => r.kind !== "reference_control");
   document.querySelector(".return-loop").hidden = !latest;
-  const complete = {setup: !!current, discover: hasTarget && planReady, plan: !!latest, run: !!latest && ["awaiting_review", "completed"].includes(latest.status), review: false};
+  const complete = {setup: !!current, discover: hasTarget, plan: !!latest, run: !!latest && ["awaiting_review", "completed"].includes(latest.status), review: false};
   let nextShown = false;
   for (const b of document.querySelectorAll('#workflowNav > button[data-step]')) {
     const step = b.dataset.step;
