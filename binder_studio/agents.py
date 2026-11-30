@@ -849,6 +849,65 @@ class Agents:
             save(path, state)
             return state
 
+    def update_budget(self, key, *, request_id, expected_cap_usd, total_cap_usd):
+        """Change only the cumulative ceiling; preserve every permission and receipt."""
+        require_writable(self.root.parent)
+        if (
+            not isinstance(request_id, str)
+            or len(request_id) != 32
+            or any(c not in "0123456789abcdef" for c in request_id)
+        ):
+            raise ValueError("Supply a unique budget change ID.")
+        if any(
+            type(v) not in (int, float) or not math.isfinite(v) or not 0 < v <= 100
+            for v in (expected_cap_usd, total_cap_usd)
+        ):
+            raise ValueError("Choose a finite campaign limit between $0.01 and $100.")
+        approval = dict(expected_cap_usd=expected_cap_usd, total_cap_usd=total_cap_usd)
+        path = self.path(key)
+        with (
+            open(path.with_suffix(".lock"), "a") as lock,
+            open(self.live.root / "allowance.lock", "a") as allowance,
+        ):
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            fcntl.flock(allowance, fcntl.LOCK_EX)
+            state = self.get(key)
+            old = next(
+                (r for r in state.get("cap_history", []) if r["id"] == request_id), None
+            )
+            if old:
+                if old["approval"] != approval:
+                    raise ValueError(
+                        "Budget change ID already used with different amounts."
+                    )
+                return state
+            cap, _ = self.total_allowance(key)
+            if abs(cap - expected_cap_usd) > 1e-9:
+                raise ValueError("Campaign limit changed; reopen Edit budget.")
+            if total_cap_usd < cap:
+                raise ValueError(
+                    "Keep or increase the existing limit; previous approvals remain counted."
+                )
+            from .af3_records import records
+
+            if (
+                any(r["status"] in ("running", "blocked") for r in self.live.list(key))
+                or any(r["active"] for r in records(self.root.parent, key))
+                or any(
+                    m.get("status") in ("reserved", "analyzing")
+                    for m in state["messages"]
+                )
+            ):
+                raise ValueError(
+                    "Finish or resolve active work before changing the campaign limit."
+                )
+            state.setdefault("cap_history", []).append(
+                dict(id=request_id, approval=approval, time=time.time())
+            )
+            state["campaign_total_cap_usd"] = total_cap_usd
+            save(path, state)
+            return state
+
     def authorize_review(
         self,
         key,
@@ -1058,6 +1117,9 @@ class Agents:
                     entry["settings"]["backbones"],
                     entry["settings"]["sequences_per_backbone"],
                 )["provider_submissions"]
+            from .readiness import require_ready
+
+            require_ready()
             now = time.time()
             state.setdefault("allowance_history", []).append(
                 dict(

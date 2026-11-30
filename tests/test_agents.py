@@ -54,6 +54,9 @@ class AgentTests(unittest.TestCase):
             NVIDIA_API_KEY="fixture",
             BOLTZ_API_KEY="fixture",
         )
+        self.ready = patch("binder_studio.readiness.require_ready")
+        self.ready.start()
+        self.addCleanup(self.ready.stop)
         self.env.start()
         self.addCleanup(self.env.stop)
 

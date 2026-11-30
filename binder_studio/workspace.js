@@ -180,13 +180,13 @@ $("campaignView").querySelector(".bar + p").hidden = true;
 const shell = document.createElement("div");
 shell.className = "workflow-layout";
 shell.innerHTML = `<aside class="workflow-rail"><nav id="workflowNav" aria-label="Campaign workflow">
-<button data-step="setup">1 · Setup</button><button data-step="discover">2 · Discover</button><button data-step="plan">3 · Plan</button><button data-step="run">4 · Run</button>
-<ol id="innerLoop" aria-label="Scientific stages"></ol>
-<button data-step="review">5 · Review</button><small class="return-loop">↳ Next round → Plan</small></nav></aside>
-<div class="workflow-content"><p id="campaignStatus" class="campaign-status" role="status"></p>
-<div id="panel-setup" hidden><section><h2>Objective</h2><p id="savedObjective"></p><button data-step="discover" class="primary">Continue</button></section></div>
-<div id="panel-discover" hidden><section id="discoveryIntro"><h2>Target & controls</h2><form id="targetImportForm" hidden><p>Import the structure you want to design against. This downloads public coordinates and calculates exposed residues; it makes no paid model calls.</p><label>Target PDB ID<input id="targetPdb" placeholder="For example, 1ABC" maxlength="4" required></label><label>Protein chain<input id="targetChain" placeholder="Leave blank if there is only one protein chain" maxlength="1"></label><p>The first PDB ID in your brief is suggested. Confirm it is your primary target, not a backup or comparison.</p><button class="primary" id="importTarget">Import target structure</button><p id="targetImportStatus" role="status"></p></form><button id="loadEvidence" class="primary">Load case evidence</button><p id="referenceStatus"></p><div id="discoveryChatHome"><button class="primary" data-recommend id="discoverRecommend" hidden>Analyze target</button><button class="text-button" data-discuss>Discuss</button><p id="discoveryDecisionStatus" role="status"></p></div></section><details id="targetEvidence"><summary>Inspect sources</summary><div id="discoveryEvidence"></div></details></div>
-<div id="panel-plan" hidden><section id="planPreview"><h2>Plan</h2><p>Choose a next action in Review.</p></section><div id="planAllowances"></div><details id="manualPreparation"><summary>Manual preparation</summary></details></div>
+<button data-step="setup">1 · Campaign brief</button><button data-step="discover">2 · Target</button><button data-step="plan">3 · Design plan</button><button data-step="run">4 · Run</button>
+<details id="stageProgress"><summary>Scientific stages</summary><ol id="innerLoop" aria-label="Scientific stages"></ol></details>
+<button data-step="review">5 · Results</button><small class="return-loop">↳ Next round → Design plan</small></nav></aside>
+<div class="workflow-content"><header class="workflow-heading"><p id="workflowLocation" class="muted"></p><h2 id="workflowTitle"></h2><p id="workflowPurpose"></p></header><p id="campaignStatus" class="campaign-status" role="status"></p>
+<div id="panel-setup" hidden><section><h3>Campaign objective</h3><p id="savedObjective"></p><div data-readiness></div><button data-step="discover" class="primary">Continue to Target</button></section></div>
+<div id="panel-discover" hidden><section id="discoveryIntro"><h3>Target structure</h3><form id="targetImportForm" hidden><p>Import the structure you want to design against. This downloads public coordinates and calculates exposed residues; it makes no paid model calls.</p><label>Target PDB ID<input id="targetPdb" placeholder="For example, 1ABC" maxlength="4" required></label><label>Protein chain<input id="targetChain" placeholder="Leave blank if there is only one protein chain" maxlength="1"></label><p>The first PDB ID in your brief is suggested. Confirm it is your primary target, not a backup or comparison.</p><button class="primary" id="importTarget">Import target structure</button><p id="targetImportStatus" role="status"></p></form><button id="loadEvidence" class="primary">Load case evidence</button><p id="referenceStatus"></p><div id="discoveryChatHome"><button class="primary" data-recommend id="discoverRecommend" hidden>Analyze target</button><button class="text-button" data-discuss>Discuss</button><p id="discoveryDecisionStatus" role="status"></p></div></section><details id="targetEvidence"><summary>Inspect sources</summary><div id="discoveryEvidence"></div></details></div>
+<div id="panel-plan" hidden><section id="planPreview"><h3>Prepare an experiment</h3><p>Import a structure in Target to prepare your first design plan.</p><button data-step="discover">Go to Target</button></section><div id="planAllowances"></div><details id="manualPreparation"><summary>Manual preparation</summary></details></div>
 <div id="panel-run" hidden><section id="runProgress"></section><details id="runTechnical"><summary>Execution details</summary></details></div>
 <div id="panel-review" hidden><section id="campaignSummary"></section><section id="resultBlock"><h2>Runs & candidates</h2><div id="roundSummary"></div><div id="roundKey" class="results-key"></div><div id="visibleCandidates"></div></section><section id="currentRecommendation"></section><section id="controlResults"><h2>Predictor checks</h2><p class="muted">Shared across rounds: test whether Boltz and AF3 reproduce a known binder’s published binding position. These controls help judge predictor reliability.</p><div id="reviewResults"></div></section></div>
 <div id="panel-record" hidden><h2>Reference history</h2></div></div>`;
@@ -352,6 +352,9 @@ function showPanel(name) {
     .forEach((b) =>
       b.setAttribute("aria-current", String(b.dataset.step === workflowStep)),
     );
+  $("stageProgress").hidden = !["run", "review"].includes(workflowStep);
+  $("stageProgress").open = workflowStep === "run";
+  window.renderNavigation?.();
   window.positionAgent?.();
   if (name === "candidates") openEvidence("design");
   $("campaignStatus").hidden = workflowStep === "review";
@@ -575,7 +578,7 @@ function renderActivity() {
     window.agentState?.campaign_id === current.id ? window.agentState : null;
   const last = a?.messages.at(-1),
     local = window.agentActivityState?.();
-  let label = designRounds.length ? "Ready for review" : Object.keys(current?.evidence || {}).length ? "Target ready · ask the adviser for a plan" : "Import target structure to continue";
+  let label = designRounds.length ? "Ready for review" : Object.keys(current?.evidence || {}).length ? "Target ready · prepare a design plan" : "Import target structure to continue";
   if ($("af3Status").dataset.active === "true") label = "AF3 running";
   else if (scientificRuns.some((r) => r.status === "running"))
     label = "Generating / predicting";
@@ -587,7 +590,7 @@ function renderActivity() {
         : "Reviewing results");
   else if (last?.status === "blocked") label = "Agent review needs attention";
   else if (a?.decision_current && a?.decision_options?.run_design?.id)
-    label = "Plan ready · inspect it in Plan";
+    label = "Plan ready · inspect it in Design plan";
   else if (current.status === "running") label = "Loading source evidence";
   $("overallActivity").textContent = label;
   $("campaignStatus").textContent = label;
@@ -661,6 +664,7 @@ window.renderWorkspace = (state, runs) => {
     agent?.stage_reports,
   ]);
   renderActivity();
+  window.renderNavigation?.();
   if (serial === workspaceSerial) return;
   workspaceSerial = serial;
   const latest = designRounds.at(-1),
@@ -735,7 +739,7 @@ window.renderWorkspace = (state, runs) => {
         )
         .join(
           "",
-        )}<li><strong>Assessment</strong><span>${designRun.candidates.filter((c) => c.assessment).length} / ${Math.max(designRun.candidates.length, designRun.initial_backbones * designRun.round * designRun.sequences_per_backbone)} planned assessments</span></li></ol>${designRun.status === "running" ? `<button data-run-stop="${designRun.id}">Stop further submissions</button><p class="muted">Already submitted work may finish; its evidence is retained.</p>` : `<button data-step="review" class="primary">Review this round</button>`}`
+        )}<li><strong>Assessment</strong><span>${designRun.candidates.filter((c) => c.assessment).length} / ${Math.max(designRun.candidates.length, designRun.initial_backbones * designRun.round * designRun.sequences_per_backbone)} planned assessments</span></li></ol>${designRun.status === "running" ? `<button data-run-stop="${designRun.id}">Stop further submissions</button><p class="muted">Already submitted work may finish; its evidence is retained.</p>` : `<button data-step="review" class="primary">View results</button>`}`
     : '<h2>No design batch has started</h2><p>Preview a proposed plan before starting a round.</p><button data-step="plan">Open plan</button>';
   const inner = $("runProgress").querySelector(".generation-steps");
   const progressByName = {};
@@ -785,6 +789,8 @@ window.renderWorkspace = (state, runs) => {
   $("liveStart").hidden = !!runs.length;
   renderControl(state, runs).catch(notice);
   window.renderProposal?.();
+  window.renderReadiness?.();
+  window.renderNavigation?.();
   renderActivity();
 };
 $("runProgress").onclick = async (e) => {

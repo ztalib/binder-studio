@@ -1109,3 +1109,15 @@ dialog::backdrop {
 #referenceImports > section {
   padding: 20px;
 }
+
+.workflow-heading { margin-bottom: 1.25rem; }
+.workflow-heading h2 { margin: .25rem 0 .5rem; }
+#workflowNav > button { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
+#workflowNav > button small { font-size: .72rem; font-weight: normal; opacity: .8; }
+#workflowNav > button[aria-current="step"] { background: #e3eee2; color: #17654f; font-weight: 700; }
+#stageProgress { margin: .6rem 0 .6rem 1rem; }
+.readiness-card { margin: 1rem 0; border: 1px solid #d6dfd5; padding: .8rem 1rem; border-radius: .5rem; background: #f6f8f3; }
+.readiness-card summary { cursor: pointer; font-weight: 600; }
+.readiness-card li { margin: .3rem 0; }
+.readiness-card pre { white-space: pre-wrap; padding: .7rem; background: #e9eee6; }
+.campaign-budget { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1rem; }

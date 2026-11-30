@@ -142,7 +142,7 @@ def mpnn_location():
     ):
         if not (root / relative).is_file():
             raise ValueError(
-                "Install the pinned ProteinMPNN dependency and set PROTEINMPNN_ROOT."
+                "ProteinMPNN is missing. Run ./run.sh setup from the checkout, then recheck installation. PROTEINMPNN_ROOT is only needed for a custom installation."
             )
     return root
 

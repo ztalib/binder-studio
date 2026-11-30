@@ -88,6 +88,7 @@ def handler(store, workspace, example, cases_dir=None):
                 "/workspace.js",
                 "/workspace.css",
                 "/agents.js",
+                "/onboarding.js",
             ):
                 mime = "text/javascript" if route.endswith(".js") else "text/css"
                 return self.send(
@@ -141,6 +142,10 @@ def handler(store, workspace, example, cases_dir=None):
                     return self.send(200, state)
                 except ValueError as exc:
                     return self.send(404, {"error": str(exc)})
+            if route == "/api/readiness":
+                from .readiness import status
+
+                return self.send(200, status())
             if route == "/api/connections":
                 check = workspace / "connection-check.json"
                 return self.send(
@@ -385,6 +390,16 @@ def handler(store, workspace, example, cases_dir=None):
                             max_agent_cost_usd=data["max_agent_cost_usd"],
                         ),
                     )
+                if self.path == "/api/agents/budget":
+                    return self.send(
+                        200,
+                        agents.update_budget(
+                            data["campaign_id"],
+                            request_id=data["request_id"],
+                            expected_cap_usd=data["expected_cap_usd"],
+                            total_cap_usd=data["total_cap_usd"],
+                        ),
+                    )
                 if self.path == "/api/agents/authorize-review":
                     return self.send(
                         200,
@@ -406,6 +421,9 @@ def handler(store, workspace, example, cases_dir=None):
                         ),
                     )
                 if self.path == "/api/agents/execute":
+                    from .readiness import require_ready
+
+                    require_ready()
                     if "allowance" in data:
                         agents.authorize_run(
                             data["campaign_id"],

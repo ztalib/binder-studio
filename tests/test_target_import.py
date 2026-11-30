@@ -165,6 +165,7 @@ class TargetImportTests(unittest.TestCase):
                 },
             ),
             patch("binder_studio.agents.call_model", return_value=response) as model,
+            patch("binder_studio.readiness.require_ready"),
             patch(
                 "binder_studio.providers.mpnn_location",
                 return_value=Path(self.tmp.name),

@@ -37,12 +37,12 @@
         reserved for joint manual review
       </p>
       <section id="setup" hidden>
-        <h2>Set up a campaign</h2>
+        <h2>1 · Campaign brief</h2><p>Describe what your binder should bind, do and avoid. You will choose its structure next.</p><div data-readiness></div>
         <form id="settings">
           <label
             >Campaign name<input id="campaignName" maxlength="100" required
           /></label>
-          <label for="caseChoice">Case</label
+          <label for="caseChoice">Starting point</label
           ><select id="caseChoice"></select>
           <div id="casePreview"></div>
           <div class="grid">
@@ -96,13 +96,13 @@
               /></label>
             </div>
           </div>
-          <button class="primary">Save campaign</button>
+          <button class="primary">Save and choose target</button>
           <button id="cancelSetup" type="button">Close setup</button>
         </form>
       </section>
       <div id="empty" class="card" hidden>
         <h2>Open your first campaign</h2>
-        <p>Choose New campaign to review the objective and limits.</p>
+        <p>Create a campaign for your target. To explore saved results instead, start the separate demo with ./run.sh demo.</p>
       </div>
       <div id="live" hidden>
         <div id="referenceStage" class="grid">
@@ -374,4 +374,5 @@
   <script src="/studio.js"></script>
   <script src="/workspace.js"></script>
   <script src="/agents.js"></script>
+  <script src="/onboarding.js"></script>
 </html>

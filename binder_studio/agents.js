@@ -120,6 +120,7 @@ window.renderProposal = () => {
     chosenAction,
     busy,
     a.review_limits,
+    window.readinessState,
     scientificRuns[0]?.status,
     Date.now() / 1000 >= a.deadline,
   ]);
@@ -175,10 +176,15 @@ window.renderProposal = () => {
         ? "Resolve the current run first."
         : "";
     $("planPreview").innerHTML =
-      `<h2>${design.accepted ? "Saved plan" : "Proposed panel"}</h2>${planFields(design.settings)}${issue ? `<p class="action-blocker">${issue}</p>` : ""}<div class="actions"><button id="executePlan" class="primary" ${issue ? "disabled" : ""}>Start this round</button><button class="text-button" data-edit-plan>Edit</button><button class="text-button" data-save-plan ${design.accepted ? "disabled" : ""}>${design.accepted ? "Saved" : "Save only"}</button></div><p id="planActionNotice" role="status"></p><div id="editPlanHome"></div>`;
+      `<h3>${design.accepted ? "Saved experiment" : "Proposed experiment"}</h3><p>${escapeText(design.answer.summary)}</p>${planFields(design.settings)}<div data-campaign-budget></div><div data-readiness></div>${issue ? `<p class="action-blocker">${issue}</p>` : ""}<div class="actions"><button id="executePlan" class="primary" ${issue || !window.readinessState?.ready ? "disabled" : ""}>Review and start</button><button class="text-button" data-edit-plan>Edit</button><button class="text-button" data-save-plan ${design.accepted ? "disabled" : ""}>${design.accepted ? "Saved" : "Save only"}</button></div><p id="planActionNotice" role="status"></p><div id="editPlanHome"></div>`;
   } else
     $("planPreview").innerHTML =
-      '<h2>Plan</h2><p class="muted">No current design panel. Choose Design panel in Review to prepare one.</p><button data-step="review" class="primary">Review results</button>';
+      scientificRuns.length
+      ? '<h3>Prepare the next experiment</h3><p>Review the saved results before proposing another round.</p><button data-step="review" class="primary">Go to Results</button>'
+      : '<h3>Prepare your first experiment</h3><p>Confirm your target, then ask the adviser to prepare a design plan.</p><button data-step="discover" class="primary">Go to Target</button>';
+  window.renderReadiness?.();
+  window.renderBudgetCards?.();
+  window.renderNavigation?.();
   renderDiscovery();
 };
 function renderDiscovery() {
@@ -192,16 +198,16 @@ function renderDiscovery() {
   button.textContent = busy
     ? "Analyzing target…"
     : prepared
-      ? "Review target plan"
-      : "Analyze target";
+      ? "Continue to Design plan"
+      : "Prepare design plan";
   button.disabled = busy;
   const status = $("discoveryDecisionStatus");
   if (busy) status.textContent = "Checking target mapping and source controls.";
   else if (prepared)
-    status.textContent = "Target plan ready. Continue to Plan to inspect it.";
+    status.textContent = "Your plan is ready. Continue to Design plan to review the proposed experiment and budget.";
   else if (a.review_limits && !a.review_limits.available)
     status.innerHTML = `<span class="muted">${escapeText(a.review_limits.message)}</span> <button class="text-button" data-allowance>Update review budget</button>`;
-  else status.textContent = "";
+  else status.textContent = "Uses the AI adviser within your campaign budget. Preparing a plan does not start binder generation.";
 }
 function updateAgentAvailability() {
   const limit = window.agentState?.review_limits;
@@ -211,6 +217,7 @@ function updateAgentAvailability() {
       : "";
   $("agentSend").disabled = agentWorking || limit?.available === false;
   renderBudget();
+  window.renderBudgetCards?.();
   window.renderActivity?.();
 }
 function renderAgent(s) {
@@ -417,7 +424,7 @@ document.addEventListener("click", async (e) => {
     return openBudgetReview(!forDiscussion);
   }
   if (b.hasAttribute("data-budget-settings")) {
-    return openBudgetReview(false);
+    return window.openCampaignBudget();
   }
   if (b.hasAttribute("data-discuss")) return discuss();
   if (b.hasAttribute("data-preview")) {
@@ -464,7 +471,14 @@ document.addEventListener("click", async (e) => {
 const runApproval = document.createElement("dialog");
 runApproval.id = "runApproval";
 document.body.append(runApproval);
-function openRunApproval() {
+async function openRunApproval() {
+  try {
+    const readiness = await window.refreshReadiness();
+    if (!readiness.ready) {
+      showPanel("plan");
+      return;
+    }
+  } catch (err) { notice(err); return; }
   const plan = activeProposal("run_design"),
     a = window.agentState;
   if (!plan || agentWorking) return;
@@ -487,7 +501,7 @@ function openRunApproval() {
   const panelJobs = candidates * (science?.panel.targets?.length || 0);
   const needed = plan.settings.backbones + candidates * (fold ? 2 : 1) + panelJobs;
   const expired = grant && grant.deadline <= Date.now() / 1000;
-  runApproval.innerHTML = `<div class="dialog-head"><h2>Start one design round</h2><button data-close-dialog aria-label="Close run approval">Close</button></div>${planFields(plan.settings)}<table class="parameter-table"><tbody><tr><th>Campaign cap</th><td>${money(limit.total_cap_usd)} — unchanged</td></tr><tr><th>Available for design</th><td>Up to ${money(Math.max(0, available))}</td></tr><tr><th>New submissions</th><td>${needed}: ${plan.settings.backbones} backbone + ${fold ? `${candidates} folding + ` : ""}${candidates} complex predictions</td></tr><tr><th>Folding</th><td>${fold ? `${fold.samples} samples per binder · ${fold.samples * candidates} total` : "Not included in this saved approval"}</td></tr><tr><th>Results review</th><td>Up to 4 AI calls / ${money(reservation)} / 5 minutes</td></tr></tbody></table><form id="approveRunForm"><label>Run time limit (minutes)<input id="runMinutes" type="number" min="2" max="60" value="${grant ? grant.seconds / 60 : 30}" ${grant ? "readonly" : ""} required></label><p class="muted">One round, then an agent review. The next round needs your approval. AF3 stays optional and manual.</p><button class="primary" ${available <= 0 || expired ? "disabled" : ""}>Approve and start round</button><p id="runApprovalStatus" role="status">${expired ? "This run approval expired. Prepare a fresh design panel." : available <= 0 ? "Update the campaign budget to leave room for design." : ""}</p></form>`;
+  runApproval.innerHTML = `<div class="dialog-head"><h2>Start one design round</h2><button data-close-dialog aria-label="Close run approval">Close</button></div>${planFields(plan.settings)}<table class="parameter-table"><tbody><tr><th>Campaign limit</th><td>${money(limit.total_cap_usd)} <button type="button" class="text-button" data-budget-settings>Edit budget</button></td></tr><tr><th>Available for design</th><td>Up to ${money(Math.max(0, available))}</td></tr><tr><th>New submissions</th><td>${needed}: ${plan.settings.backbones} backbone + ${fold ? `${candidates} folding + ` : ""}${candidates} complex predictions</td></tr><tr><th>Folding</th><td>${fold ? `${fold.samples} samples per binder · ${fold.samples * candidates} total` : "Not included in this saved approval"}</td></tr><tr><th>Results review</th><td>Up to 4 AI calls / ${money(reservation)} / 5 minutes</td></tr></tbody></table><form id="approveRunForm"><label>Run time limit (minutes)<input id="runMinutes" type="number" min="2" max="60" value="${grant ? grant.seconds / 60 : 30}" ${grant ? "readonly" : ""} required></label><p class="muted">One round, then an agent review. The next round needs your approval. AF3 stays optional and manual.</p><button class="primary" ${available <= 0 || expired ? "disabled" : ""}>Approve and start round</button><p id="runApprovalStatus" role="status">${expired ? "This run approval expired. Prepare a fresh design panel." : available <= 0 ? "Update the campaign budget to leave room for design." : ""}</p></form>`;
   runApproval.showModal();
   if (science) runApproval.querySelector("tbody").insertAdjacentHTML("beforeend", `<tr><th>Complex samples</th><td>${science.complex.samples} per candidate · ${science.complex.samples * candidates} total</td></tr><tr><th>Binding-site placement</th><td>${science.site.role === "diagnostic" ? "Measure every sample; diagnostic only" : "Every sample must meet the saved rule"}</td></tr><tr><th>Occlusion</th><td>${escapeText(science.occlusion.role === "not_applicable" ? science.occlusion.reason : `${science.occlusion.references.length} receptor references for every complex sample`)}</td></tr><tr><th>Selectivity / breadth</th><td>${escapeText(science.panel.role === "not_applicable" ? science.panel.reason : `${science.panel.targets.length} targets per candidate · ${panelJobs} submissions`)}</td></tr><tr><th>Selection</th><td>${science.selection.authority ? escapeText(science.selection.authority.replaceAll("_", " ")) : "Measurements only; selection policy still needs review"}</td></tr>`);
   const id = current.id;
@@ -555,7 +569,7 @@ $("agentForm").onsubmit = async (e) => {
 const renewal = document.createElement("section");
 renewal.className = "settings-card";
 renewal.id = "continuationBox";
-renewal.innerHTML = `<h2>Campaign budget</h2><p class="utility-scope"></p><div id="reviewBudgetStatus"></div><button data-budget-settings>Update budget and review allowance</button><div id="reviewBudgetDetails"></div>`;
+renewal.innerHTML = `<h2>Campaign budget</h2><p class="utility-scope"></p><div id="reviewBudgetStatus"></div><button data-budget-settings>Edit budget</button><button class="text-button" data-allowance>Renew AI review permission</button><div id="reviewBudgetDetails"></div>`;
 $("connectionHome").append(renewal);
 const money = (n) => `$${Number(n || 0).toFixed(2)}`;
 function renderBudget() {
@@ -582,7 +596,7 @@ function renderBudget() {
 }
 const budgetDialog = document.createElement("dialog");
 budgetDialog.id = "budgetDialog";
-budgetDialog.innerHTML = `<div class="dialog-head"><h2>Allow another review?</h2><button data-close-dialog aria-label="Close budget">Close</button></div><p id="budgetExplanation"></p><form id="budgetApprovalForm"><label>Campaign cap ($)<input id="newCampaignCap" type="number" min="0.01" max="100" step="0.01" required></label><p id="budgetScope"></p><p id="budgetDelta" class="muted"></p><button class="primary" id="approveReviewBudget"></button><p id="budgetApprovalStatus" role="status"></p></form>`;
+budgetDialog.innerHTML = `<div class="dialog-head"><h2>Renew AI review permission</h2><button data-close-dialog aria-label="Close budget">Close</button></div><p id="budgetExplanation"></p><form id="budgetApprovalForm"><label>Campaign cap ($)<input id="newCampaignCap" type="number" min="0.01" max="100" step="0.01" required></label><p id="budgetScope"></p><p id="budgetDelta" class="muted"></p><button class="primary" id="approveReviewBudget"></button><p id="budgetApprovalStatus" role="status"></p></form>`;
 document.body.append(budgetDialog);
 let budgetRequest = null;
 function openBudgetReview(runAfter) {

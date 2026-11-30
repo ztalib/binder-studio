@@ -15,13 +15,12 @@ Use macOS or Linux, **Python 3.11 or 3.12**, and Git. Windows is not currently s
 ```sh
 git clone https://github.com/ztalib/binder-studio.git
 cd binder-studio
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e '.[demo]'
+./run.sh setup
 ```
 
-If you already cloned the repository, start with the environment commands inside that checkout. The `demo` dependency extra installs the structure viewers and notebook dependencies. Installing it does not import a campaign.
+`setup` creates this checkout's Python environment and installs the live tools, including PyTorch and the pinned ProteinMPNN code and weights. Run it once per checkout; it can also repair a partial installation. It does not start the app or submit a provider job. Provider keys are configured separately in Settings.
+
+For a smaller saved-demo-only installation, see [installation options](docs/installation.md). Existing checkouts can run `git pull --ff-only` followed by `./run.sh setup` when dependencies change.
 
 ## Open a new workspace
 
@@ -29,7 +28,7 @@ If you already cloned the repository, start with the environment commands inside
 ./run.sh new
 ```
 
-Open **http://127.0.0.1:8766**. On first use, Studio creates an empty workspace at `.studio-live`. Choose **New campaign**, keep **My own target**, and describe what the binder should bind, do and avoid. Save the brief, then in **Discover** confirm the suggested PDB ID and protein chain and select **Import target structure**. Studio supports PDB and mmCIF downloads, preserves the original residue mapping and calculates exposed residues. No JSON or reference binder is needed. Opening the empty workspace requires no API keys. Before asking the adviser or running predictions, follow [configuration](docs/configuration.md) and [the live walkthrough](docs/running-campaigns.md) for credentials, provider dependencies and budget approval.
+Open **http://127.0.0.1:8766**. On first use, Studio creates an empty workspace at `.studio-live`. Choose **New campaign**, keep **My own target**, and describe what the binder should bind, do and avoid. Save the brief, then in **Target** confirm the suggested PDB ID and protein chain and select **Import target structure**. Studio supports PDB and mmCIF downloads, preserves the original residue mapping and calculates exposed residues. No JSON or reference binder is needed. Opening the empty workspace requires no API keys. Before asking the adviser or running predictions, follow [configuration](docs/configuration.md) and [the live walkthrough](docs/running-campaigns.md) for credentials, provider dependencies and budget approval.
 
 The same workspace is accessible from `notebooks/manual.ipynb` after setup. Both interfaces use the same campaigns and results.
 
@@ -47,6 +46,7 @@ To update and reopen your workspace:
 
 ```sh
 git pull --ff-only
+./run.sh setup
 ./run.sh new
 ```
 
@@ -73,7 +73,7 @@ source .venv/bin/activate
 ./run.sh demo
 ```
 
-Open **http://127.0.0.1:8766**. Confirm the read-only demo banner, choose the saved MBP campaign, then **Review**. Inspect round 6, candidate 2, and **View protein**. Earlier rounds and controls remain available.
+Open **http://127.0.0.1:8766**. Confirm the read-only demo banner, choose the saved MBP campaign, then **Results**. Inspect round 6, candidate 2, and **View protein**. Earlier rounds and controls remain available.
 
 The last round has four candidates, one computational shortlist and three site-placement rejections. The shortlisted candidate reaches one of seven selected target residues across samples, versus six for the matched off7 control. **This is a minimum computational screen, not measured binding.** [Demo guide and expected results](docs/mbp-demo.md).
 
@@ -91,12 +91,16 @@ Select the **Binder Studio** kernel and **Run All**. This reads `.studio-demo`; 
 
 ## Run a new experiment
 
-For your own target, import the structure in **Discover**, then choose **Analyze target**. The adviser proposes and audits an initial design panel. Inspect its target, mapped hotspot residues, batch size and limitations in **Plan** before approving execution. The first custom-target pilot is **diagnostic only**: it measures folding and site placement, and cannot establish functional blocking, conformational selectivity, novelty or measured binding. Specialized comparison panels still require a prepared case.
+Follow **Campaign brief → Target → Design plan → Run → Results**. Navigation and page titles match. Each step explains its next action; the detailed scientific pipeline expands in Run. **Before you run** shows missing local tools and configured keys. Use **Recheck installation** after setup. Missing prerequisites prevent run approval, while the brief and plan remain saved.
+
+Choose **Edit budget** next to the campaign limit in Target, Design plan or the launch preview. This changes only the cumulative ceiling, without renewing AI permission or starting work. Settings also exposes the budget and a separate **Renew AI review permission** action. Existing approvals and reservations are retained; budget edits can keep or increase the current ceiling.
+
+For your own target, import the structure in **Target**, then choose **Prepare design plan**. The adviser proposes and audits an initial design panel. Inspect its target, mapped hotspot residues, batch size and limitations in **Design plan** before approving execution. The first custom-target pilot is **diagnostic only**: it measures folding and site placement, and cannot establish functional blocking, conformational selectivity, novelty or measured binding. Specialized comparison panels still require a prepared case.
 
 
 Create a **separate live workspace**, install the provider dependencies and configure your own credentials. Start with one backbone and two sequences in an explicitly budgeted diagnostic round. Follow [the live walkthrough](docs/running-campaigns.md) in either the UI or `notebooks/manual.ipynb`; both call the same engine. The notebook can advance an approved round without a browser server.
 
-API keys: OpenAI for new adviser calls, NVIDIA for RFdiffusion generation, Boltz for folding/complex predictions. ProteinMPNN runs locally and requires PyTorch plus separately downloaded code and weights. AF3 has a separate optional setup and is not needed for the MBP demo.
+API keys: OpenAI for new adviser calls, NVIDIA for RFdiffusion generation, Boltz for folding/complex predictions. ProteinMPNN runs locally; `./run.sh setup` installs PyTorch and downloads its pinned code and weights. AF3 has a separate optional setup and is not needed for the MBP demo.
 
 ## Current scope
 

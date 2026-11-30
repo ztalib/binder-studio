@@ -15,15 +15,15 @@ python -m pip install -e '.[demo]'
 
 After installation, [open a new workspace](../README.md#open-a-new-workspace) or [import the saved demo once](../README.md#explore-the-saved-mbp-demo). Reopening either workspace only requires the web launch command.
 
-For live predictions, also install:
+For live predictions, use the complete setup command from the checkout root:
 
 ```sh
-python -m pip install -e '.[demo,live,science,control]'
-python -m pip install torch
-python scripts/setup_mpnn.py
+./run.sh setup
 ```
 
-ProteinMPNN code and one weight file download from a pinned upstream revision. Their license and fingerprints accompany the installation. Set `PROTEINMPNN_ROOT` for an existing explicit installation. PyTorch is installed separately because its platform/accelerator build depends on your machine. The current runner uses the same Python interpreter for local ProteinMPNN.
+This creates `.venv` when absent, installs the live scientific packages and PyTorch, and downloads ProteinMPNN code and one weight file from a pinned upstream revision. Their license and fingerprints accompany the installation. A standard installation needs no `PROTEINMPNN_ROOT`; set that variable only when deliberately using another installation. The current runner uses the same Python interpreter for local ProteinMPNN. The installer chooses the package registry's default PyTorch build; custom accelerator builds remain an advanced installation choice.
+
+After setup, choose **Recheck installation** in the app. Keys are checked for local presence, without paid requests; provider access is verified only when an explicitly approved call is made. Run `./run.sh new` to start. Setup never starts a campaign or grants permission to spend.
 
 For development:
 

@@ -2,6 +2,7 @@
 
 | Symptom | Check |
 |---|---|
+| Missing ProteinMPNN or PyTorch | Run `./run.sh setup` in this checkout, then **Recheck installation**. The standard install needs no `PROTEINMPNN_ROOT` |
 | Missing `gemmi`, NumPy or notebook module | Activate the intended venv and install `.[demo]`; tests require `.[dev]` |
 | Wrong notebook environment | Select Binder Studio kernel; print `sys.executable` and compare with the UI's Python |
 | Empty campaign list | Check the workspace path; notebook and server may be reading different folders |

@@ -210,12 +210,8 @@ function chooseCase() {
   $("roundCap").closest("details").hidden = !draftCase;
 }
 async function setup() {
-  const [cases, example] = await Promise.all([
-    api("/api/cases"),
-    api("/api/example"),
-  ]);
-  catalogue = [...cases];
-  if (example) catalogue.push({ id: "", case: example });
+  const cases = await api("/api/cases");
+  catalogue = cases.filter((c) => c.case.metadata?.title);
   $("caseChoice").innerHTML =
     '<option value="custom">My own target (start here)</option>' + catalogue
       .map(
@@ -223,7 +219,7 @@ async function setup() {
           '<option value="' +
           escapeText(c.id) +
           '">' +
-          escapeText(c.case.metadata?.title || "Synthetic walkthrough") +
+          escapeText(c.case.metadata.title) +
           "</option>",
       )
       .join("");
@@ -234,6 +230,7 @@ async function setup() {
   $("history").parentElement.hidden = true;
   $("live").hidden = true;
   $("empty").hidden = true;
+  window.renderReadiness?.();
   $("objective").focus();
 }
 $("caseChoice").onchange = chooseCase;
