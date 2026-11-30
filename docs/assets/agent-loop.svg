@@ -1,107 +1,462 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1190" viewBox="0 0 1440 1190" role="img" aria-labelledby="title desc">
-<title id="title">Binder Studio: an evidence-driven agent loop</title><desc id="desc">A researcher approves a plan proposed and audited by an AI adviser. The campaign engine runs NVIDIA RFdiffusion, local ProteinMPNN and Boltz, records results and returns them for review. AlphaFold 3 is optional and separately enabled.</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#64818a"/></marker></defs>
-<rect width="1440" height="1190" rx="22" fill="#f5f8fa"/>
-<style>text {font-family:Arial,Helvetica,sans-serif;fill:#17343e} .title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#536c75}.head{font-size:23px;font-weight:700}.body{font-size:18px;fill:#385660}.small{font-size:16px;fill:#536c75}.label{font-size:16px;font-weight:700;letter-spacing:1px;fill:#147d84}</style>
-
-
-
-<text x="64" y="70" class="label">BINDER STUDIO / HOW THE LOOP WORKS</text>
-<text x="64" y="122" class="title">From a proposed experiment to an inspectable decision</text>
-<text x="64" y="160" class="sub">One campaign engine. Two interfaces. Every round retains its inputs, evidence and limits.</text>
-<rect x="64" y="205" width="390" height="145" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
-<text x="88" y="243" class="head">Researcher · UI or notebook</text>
-<text x="88" y="275" class="body">Set target, controls and limits</text>
-<text x="88" y="302" class="body">Inspect evidence; approve one plan</text>
-<text x="88" y="329" class="body">Continue, revise or stop</text>
-<rect x="528" y="205" width="848" height="145" rx="16" fill="#f1edfc" stroke="#c9bceb" stroke-width="2"/>
-<text x="552" y="243" class="head">AI adviser · propose, audit, review</text>
-<text x="552" y="275" class="body">Reads supplied sources and saved scientific evidence</text>
-<text x="552" y="302" class="body">Proposes exact settings and a testable next experiment</text>
-<text x="552" y="329" class="body">A separate audit checks the proposal before it becomes actionable</text>
-<rect x="454" y="253.5" width="74" height="3" fill="#64818a"/>
-<polygon points="528,255 516,250 516,260" fill="#64818a"/>
-<text x="465" y="242" class="small">ask</text>
-<rect x="454" y="313.5" width="74" height="3" fill="#64818a"/>
-<polygon points="454,315 466,320 466,310" fill="#64818a"/>
-<text x="460" y="340" class="small">plan</text>
-<rect x="298" y="415" width="844" height="142" rx="16" fill="#e4f4f3" stroke="#77b9b6" stroke-width="2"/>
-<text x="322" y="453" class="head">Campaign engine · execution authority</text>
-<text x="322" y="485" class="body">Validate the approved plan · reserve budget · freeze case settings</text>
-<text x="322" y="512" class="body">Submit bounded jobs · retain request identity · recover interrupted work</text>
-<text x="322" y="539" class="body">Both interfaces use these same operations and saved records</text>
-<rect x="258.5" y="350" width="3" height="36" fill="#64818a"/>
-<rect x="260" y="384.5" width="280" height="3" fill="#64818a"/>
-<rect x="538.5" y="386" width="3" height="29" fill="#64818a"/>
-<polygon points="540,415 545,403 535,403" fill="#64818a"/>
-<text x="274" y="380" class="small">explicit approval</text>
-<rect x="1142" y="1058.5" width="266" height="3" fill="#64818a"/>
-<rect x="1406.5" y="390" width="3" height="670" fill="#64818a"/>
-<rect x="952" y="388.5" width="456" height="3" fill="#64818a"/>
-<rect x="950.5" y="350" width="3" height="40" fill="#64818a"/>
-<polygon points="952,350 947,362 957,362" fill="#64818a"/>
-<rect x="64" y="640" width="290" height="130" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
-<text x="88" y="678" class="head">NVIDIA · RFdiffusion</text>
-<text x="88" y="710" class="body">Generate binder backbones</text>
-<text x="88" y="737" class="body">Condition on target/hotspots</text>
-<rect x="390" y="640" width="290" height="130" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
-<text x="414" y="678" class="head">Local · ProteinMPNN</text>
-<text x="414" y="710" class="body">Design amino-acid sequences</text>
-<text x="414" y="737" class="body">Keep backbone provenance</text>
-<rect x="716" y="640" width="334" height="130" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
-<text x="740" y="678" class="head">Boltz</text>
-<text x="740" y="710" class="body">Predict binder folding</text>
-<text x="740" y="737" class="body">Predict target–binder complexes</text>
-<rect x="718.5" y="557" width="3" height="46" fill="#64818a"/>
-<rect x="209" y="601.5" width="511" height="3" fill="#64818a"/>
-<rect x="207.5" y="603" width="3" height="37" fill="#64818a"/>
-<polygon points="209,640 214,628 204,628" fill="#64818a"/>
-<text x="322" y="592" class="small">approved scientific execution</text>
-<rect x="354" y="703.5" width="36" height="3" fill="#64818a"/>
-<polygon points="390,705 378,700 378,710" fill="#64818a"/>
-<rect x="680" y="703.5" width="36" height="3" fill="#64818a"/>
-<polygon points="716,705 704,700 704,710" fill="#64818a"/>
-<rect x="1086" y="640" width="290" height="130" rx="16" fill="#fbf5e6" stroke="#dbbd75" stroke-width="2"/>
-<text x="1110" y="678" class="head">Optional · AlphaFold 3</text>
-<text x="1110" y="710" class="body">Separate enablement</text>
-<text x="1110" y="737" class="body">Prediction and lifecycle checks</text>
-<rect x="1050" y="703.5" width="7" height="3" fill="#64818a"/>
-<rect x="1062" y="703.5" width="7" height="3" fill="#64818a"/>
-<rect x="1074" y="703.5" width="7" height="3" fill="#64818a"/>
-<polygon points="1086,705 1074,700 1074,710" fill="#64818a"/>
-<rect x="64" y="830" width="614" height="137" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
-<text x="88" y="868" class="head">Assess candidates against the frozen case</text>
-<text x="88" y="900" class="body">Folding and site-placement checks; explicit pass / reject / hold</text>
-<text x="88" y="927" class="body">Occlusion and target panels only when the case supplies them</text>
-<text x="88" y="954" class="body">Retain raw measurements, controls and missing evidence</text>
-<rect x="881.5" y="770" width="3" height="30" fill="#64818a"/>
-<rect x="371" y="798.5" width="512" height="3" fill="#64818a"/>
-<rect x="369.5" y="800" width="3" height="30" fill="#64818a"/>
-<polygon points="371,830 376,818 366,818" fill="#64818a"/>
-<rect x="744" y="830" width="632" height="137" rx="16" fill="#fff" stroke="#ccdade" stroke-width="2"/>
-<text x="768" y="868" class="head">Saved evidence · one shared workspace</text>
-<text x="768" y="900" class="body">Structures · sequences · all samples · stage decisions</text>
-<text x="768" y="927" class="body">Settings · source hashes · reservations · request receipts</text>
-<text x="768" y="954" class="body">UI and notebook inspect the same campaign</text>
-<rect x="678" y="898.5" width="66" height="3" fill="#64818a"/>
-<polygon points="744,900 732,895 732,905" fill="#64818a"/>
-<rect x="1229.5" y="770" width="3" height="7" fill="#64818a"/>
-<rect x="1229.5" y="782" width="3" height="7" fill="#64818a"/>
-<rect x="1229.5" y="794" width="3" height="7" fill="#64818a"/>
-<rect x="1229.5" y="806" width="3" height="7" fill="#64818a"/>
-<rect x="1229.5" y="818" width="3" height="7" fill="#64818a"/>
-<polygon points="1231,830 1236,818 1226,818" fill="#64818a"/>
-<rect x="298" y="1004" width="844" height="112" rx="16" fill="#f1edfc" stroke="#c9bceb" stroke-width="2"/>
-<text x="322" y="1042" class="head">Review → propose the next experiment</text>
-<text x="322" y="1074" class="body">Results return to the adviser and researcher; a recommendation does not</text>
-<text x="322" y="1101" class="body">authorize another round. New execution needs explicit approval.</text>
-<rect x="1058.5" y="967" width="3" height="19" fill="#64818a"/>
-<rect x="1000" y="984.5" width="60" height="3" fill="#64818a"/>
-<rect x="998.5" y="986" width="3" height="18" fill="#64818a"/>
-<polygon points="1000,1004 1005,992 995,992" fill="#64818a"/>
-<rect x="32" y="1058.5" width="266" height="3" fill="#64818a"/>
-<rect x="30.5" y="277" width="3" height="783" fill="#64818a"/>
-<rect x="32" y="275.5" width="32" height="3" fill="#64818a"/>
-<polygon points="64,277 52,272 52,282" fill="#64818a"/>
-<text x="64" y="1160" class="small">MBP demo: actual saved results, read-only, no API keys. AF3 is optional; panel discovery remains incomplete.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2819" viewBox="0 0 1800 2819" role="img" aria-labelledby="title desc">
+<title id="title">How Binder Studio works</title>
+<desc id="desc">Browser UI and Python notebook share one engine. Define, propose, approve, generate, predict and assess. Review branches into another design round, an AlphaFold 3 check or a proposed wet-lab set.</desc>
+<rect width="1800" height="2819" fill="#f5f8fa"/>
+<g font-family="Arial,Helvetica,sans-serif"><text x="72" y="62" font-size="19" fill="#167d83" font-weight="700">BINDER STUDIO</text>
+<text x="72" y="119" font-size="48" fill="#173b46" font-weight="700">How Binder Studio works</text>
+<text x="72" y="160" font-size="24" fill="#35525c" font-weight="400">Define an experiment, design candidates, evaluate predictions, and choose the next step.</text>
+<rect x="72" y="202" width="800" height="195" rx="18" fill="#e9f5f4" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="98" y="226" width="44" height="5" rx="2" fill="#167d83"/>
+<text x="100" y="267" font-size="27" fill="#173b46" font-weight="700">Browser UI</text>
+<text x="100" y="309" font-size="22" fill="#35525c" font-weight="400">Set up experiments, inspect structures, review and approve</text>
+<text x="100" y="338" font-size="22" fill="#35525c" font-weight="400">plans.</text>
+<rect x="928" y="202" width="800" height="195" rx="18" fill="#efecf9" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="954" y="226" width="44" height="5" rx="2" fill="#7a63ad"/>
+<text x="956" y="267" font-size="27" fill="#173b46" font-weight="700">Python notebook</text>
+<text x="956" y="309" font-size="22" fill="#35525c" font-weight="400">Configure experiments, execute approved steps, and inspect</text>
+<text x="956" y="338" font-size="22" fill="#35525c" font-weight="400">the same results.</text>
+<text x="370" y="440" font-size="23" fill="#173b46" font-weight="600">Two interfaces. One engine. The same campaigns and saved evidence.</text>
+<rect x="72" y="515" width="800" height="324" rx="18" fill="#ffffff" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="98" y="539" width="44" height="5" rx="2" fill="#167d83"/>
+<text x="100" y="580" font-size="27" fill="#173b46" font-weight="700">1. Define the experiment</text>
+<text x="100" y="622" font-size="22" fill="#35525c" font-weight="400">Input: Target, binding site, reference evidence and</text>
+<text x="100" y="651" font-size="22" fill="#35525c" font-weight="400">constraints.</text>
+<text x="100" y="694" font-size="22" fill="#35525c" font-weight="400">User: Select the case, goals, controls and limits.</text>
+<text x="100" y="737" font-size="22" fill="#35525c" font-weight="400">Studio: Load the case and check required inputs.</text>
+<text x="100" y="780" font-size="22" fill="#35525c" font-weight="400">Output: A configured case ready for planning.</text>
+<rect x="928" y="515" width="800" height="324" rx="18" fill="#f2effa" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="954" y="539" width="44" height="5" rx="2" fill="#7a63ad"/>
+<text x="956" y="580" font-size="27" fill="#173b46" font-weight="700">2. Propose and audit a plan</text>
+<text x="956" y="622" font-size="22" fill="#35525c" font-weight="400">Input: Case, user instructions and previous results.</text>
+<text x="956" y="665" font-size="22" fill="#35525c" font-weight="400">Studio: Propose specific settings and a rationale;</text>
+<text x="956" y="694" font-size="22" fill="#35525c" font-weight="400">separately audit the proposal.</text>
+<text x="956" y="737" font-size="22" fill="#35525c" font-weight="400">Output: An experiment plan and audit findings.</text>
+<text x="956" y="780" font-size="22" fill="#35525c" font-weight="400">User: Revise, approve or stop.</text>
+<rect x="872" y="675.5" width="56" height="3" fill="#66868e"/>
+<polygon points="928,677.0 916,672.0 916,682.0" fill="#66868e"/>
+<rect x="470.5" y="397" width="3" height="16" fill="#66868e"/>
+<polygon points="472,413 477,401 467,401" fill="#66868e"/>
+<rect x="1326.5" y="397" width="3" height="16" fill="#66868e"/>
+<polygon points="1328,413 1333,401 1323,401" fill="#66868e"/>
+<rect x="470.5" y="458" width="3" height="57" fill="#66868e"/>
+<polygon points="472,515 477,503 467,503" fill="#66868e"/>
+<rect x="72" y="901" width="1656" height="295" rx="18" fill="#e9f5f4" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="98" y="925" width="44" height="5" rx="2" fill="#167d83"/>
+<text x="100" y="966" font-size="27" fill="#173b46" font-weight="700">3. Launch the approved experiment</text>
+<text x="100" y="1008" font-size="22" fill="#35525c" font-weight="400">Input: Approved plan and execution limits.</text>
+<text x="100" y="1051" font-size="22" fill="#35525c" font-weight="400">Studio: Validate the plan, reserve the allowance, save settings and coordinate tools.</text>
+<text x="100" y="1094" font-size="22" fill="#35525c" font-weight="400">Output: A tracked experiment with progress and saved results.</text>
+<text x="100" y="1137" font-size="22" fill="#35525c" font-weight="400">User: Monitor progress or request a stop. Approved tool steps proceed automatically.</text>
+<rect x="1326.5" y="839" width="3" height="62" fill="#66868e"/>
+<polygon points="1328,901 1333,889 1323,889" fill="#66868e"/>
+<rect x="72" y="1264" width="520" height="454" rx="18" fill="#ffffff" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="98" y="1288" width="44" height="5" rx="2" fill="#167d83"/>
+<text x="100" y="1329" font-size="27" fill="#173b46" font-weight="700">4. Generate backbones</text>
+<text x="100" y="1371" font-size="22" fill="#35525c" font-weight="600">RFdiffusion via NVIDIA</text>
+<text x="100" y="1414" font-size="22" fill="#35525c" font-weight="400">Input: Target structure, hotspots and</text>
+<text x="100" y="1443" font-size="22" fill="#35525c" font-weight="400">design settings.</text>
+<text x="100" y="1486" font-size="22" fill="#35525c" font-weight="400">Studio: Generate candidate binder</text>
+<text x="100" y="1515" font-size="22" fill="#35525c" font-weight="400">backbones.</text>
+<text x="100" y="1558" font-size="22" fill="#35525c" font-weight="400">Output: Proposed 3-D binder</text>
+<text x="100" y="1587" font-size="22" fill="#35525c" font-weight="400">structures.</text>
+<text x="100" y="1630" font-size="22" fill="#35525c" font-weight="400">User: Inspect if needed; successful</text>
+<text x="100" y="1659" font-size="22" fill="#35525c" font-weight="400">outputs advance.</text>
+<rect x="640" y="1264" width="520" height="454" rx="18" fill="#ffffff" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="666" y="1288" width="44" height="5" rx="2" fill="#167d83"/>
+<text x="668" y="1329" font-size="27" fill="#173b46" font-weight="700">5. Design sequences</text>
+<text x="668" y="1371" font-size="22" fill="#35525c" font-weight="600">ProteinMPNN</text>
+<text x="668" y="1414" font-size="22" fill="#35525c" font-weight="400">Input: Binder backbones and sequence</text>
+<text x="668" y="1443" font-size="22" fill="#35525c" font-weight="400">settings.</text>
+<text x="668" y="1486" font-size="22" fill="#35525c" font-weight="400">Studio: Propose amino-acid sequences</text>
+<text x="668" y="1515" font-size="22" fill="#35525c" font-weight="400">for each backbone.</text>
+<text x="668" y="1558" font-size="22" fill="#35525c" font-weight="400">Output: Sequences linked to their</text>
+<text x="668" y="1587" font-size="22" fill="#35525c" font-weight="400">designed structures.</text>
+<text x="668" y="1630" font-size="22" fill="#35525c" font-weight="400">User: Inspect if needed; successful</text>
+<text x="668" y="1659" font-size="22" fill="#35525c" font-weight="400">outputs advance.</text>
+<rect x="1208" y="1264" width="520" height="454" rx="18" fill="#ffffff" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="1234" y="1288" width="44" height="5" rx="2" fill="#167d83"/>
+<text x="1236" y="1329" font-size="27" fill="#173b46" font-weight="700">6. Predict structures</text>
+<text x="1236" y="1371" font-size="22" fill="#35525c" font-weight="600">Boltz</text>
+<text x="1236" y="1414" font-size="22" fill="#35525c" font-weight="400">Input: Candidate sequences and target</text>
+<text x="1236" y="1443" font-size="22" fill="#35525c" font-weight="400">protein.</text>
+<text x="1236" y="1486" font-size="22" fill="#35525c" font-weight="400">Studio: Predict binder folds and</text>
+<text x="1236" y="1515" font-size="22" fill="#35525c" font-weight="400">target–binder complexes.</text>
+<text x="1236" y="1558" font-size="22" fill="#35525c" font-weight="400">Output: Structures, confidence and</text>
+<text x="1236" y="1587" font-size="22" fill="#35525c" font-weight="400">interface geometry.</text>
+<text x="1236" y="1630" font-size="22" fill="#35525c" font-weight="400">User: Inspect if needed; evidence</text>
+<text x="1236" y="1659" font-size="22" fill="#35525c" font-weight="400">advances to assessment.</text>
+<rect x="330.5" y="1196" width="3" height="68" fill="#66868e"/>
+<polygon points="332,1264 337,1252 327,1252" fill="#66868e"/>
+<rect x="592" y="1489.5" width="48" height="3" fill="#66868e"/>
+<polygon points="640,1491.0 628,1486.0 628,1496.0" fill="#66868e"/>
+<rect x="1160" y="1489.5" width="48" height="3" fill="#66868e"/>
+<polygon points="1208,1491.0 1196,1486.0 1196,1496.0" fill="#66868e"/>
+<rect x="72" y="1796" width="800" height="324" rx="18" fill="#ffffff" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="98" y="1820" width="44" height="5" rx="2" fill="#167d83"/>
+<text x="100" y="1861" font-size="27" fill="#173b46" font-weight="700">7. Assess candidates</text>
+<text x="100" y="1903" font-size="22" fill="#35525c" font-weight="400">Input: Predictions, controls and predefined criteria.</text>
+<text x="100" y="1946" font-size="22" fill="#35525c" font-weight="400">Studio: Apply checks, record pass/reject/hold decisions and</text>
+<text x="100" y="1975" font-size="22" fill="#35525c" font-weight="400">flag missing evidence.</text>
+<text x="100" y="2018" font-size="22" fill="#35525c" font-weight="400">Output: Candidate decisions with supporting measurements.</text>
+<text x="100" y="2061" font-size="22" fill="#35525c" font-weight="400">User: Inspect which candidates passed or failed, and why.</text>
+<rect x="928" y="1796" width="800" height="324" rx="18" fill="#f2effa" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="954" y="1820" width="44" height="5" rx="2" fill="#7a63ad"/>
+<text x="956" y="1861" font-size="27" fill="#173b46" font-weight="700">8. Review and recommend</text>
+<text x="956" y="1903" font-size="22" fill="#35525c" font-weight="400">Input: Current results, earlier rounds and experiment goals.</text>
+<text x="956" y="1946" font-size="22" fill="#35525c" font-weight="400">Studio: Compare evidence and uncertainties; recommend a next</text>
+<text x="956" y="1975" font-size="22" fill="#35525c" font-weight="400">step with rationale.</text>
+<text x="956" y="2018" font-size="22" fill="#35525c" font-weight="400">Output: A proposed action and expected learning.</text>
+<text x="956" y="2061" font-size="22" fill="#35525c" font-weight="400">User: Revise, approve or stop.</text>
+<rect x="1466.5" y="1718" width="3" height="39" fill="#66868e"/>
+<rect x="472" y="1755.5" width="996" height="3" fill="#66868e"/>
+<rect x="470.5" y="1757" width="3" height="39" fill="#66868e"/>
+<polygon points="472,1796 477,1784 467,1784" fill="#66868e"/>
+<rect x="872" y="1956.5" width="56" height="3" fill="#66868e"/>
+<polygon points="928,1958.0 916,1953.0 916,1963.0" fill="#66868e"/>
+<text x="72" y="2150" font-size="24" fill="#173b46" font-weight="600">Choose the next step after review and approval</text>
+<rect x="72" y="2252" width="520" height="512" rx="18" fill="#e9f5f4" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="98" y="2276" width="44" height="5" rx="2" fill="#167d83"/>
+<text x="100" y="2317" font-size="27" fill="#173b46" font-weight="700">A. Another design round</text>
+<text x="100" y="2359" font-size="22" fill="#35525c" font-weight="400">Input: What worked, failed or remains</text>
+<text x="100" y="2388" font-size="22" fill="#35525c" font-weight="400">uncertain.</text>
+<text x="100" y="2431" font-size="22" fill="#35525c" font-weight="400">Studio: Propose changes to hotspots,</text>
+<text x="100" y="2460" font-size="22" fill="#35525c" font-weight="400">backbones, sequences, temperature or</text>
+<text x="100" y="2489" font-size="22" fill="#35525c" font-weight="400">other settings.</text>
+<text x="100" y="2532" font-size="22" fill="#35525c" font-weight="400">Output: A new plan with limits and</text>
+<text x="100" y="2561" font-size="22" fill="#35525c" font-weight="400">expected learning.</text>
+<text x="100" y="2604" font-size="22" fill="#35525c" font-weight="400">User: Approve or revise. A new target</text>
+<text x="100" y="2633" font-size="22" fill="#35525c" font-weight="400">starts a new case.</text>
+<text x="100" y="2676" font-size="22" fill="#35525c" font-weight="400">Flow: Return to planning.</text>
+<rect x="1326.5" y="2120" width="3" height="40" fill="#66868e"/>
+<rect x="332" y="2158.5" width="996" height="3" fill="#66868e"/>
+<rect x="330.5" y="2160" width="3" height="92" fill="#66868e"/>
+<polygon points="332,2252 337,2240 327,2240" fill="#66868e"/>
+<rect x="640" y="2252" width="520" height="512" rx="18" fill="#fcf4e4" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="666" y="2276" width="44" height="5" rx="2" fill="#a17b35"/>
+<text x="668" y="2317" font-size="27" fill="#173b46" font-weight="700">B. AlphaFold 3 check</text>
+<text x="668" y="2359" font-size="22" fill="#35525c" font-weight="400">Input: Selected candidates and a</text>
+<text x="668" y="2388" font-size="22" fill="#35525c" font-weight="400">question to investigate.</text>
+<text x="668" y="2431" font-size="22" fill="#35525c" font-weight="400">Studio: Prepare an AF3 panel; run</text>
+<text x="668" y="2460" font-size="22" fill="#35525c" font-weight="400">through the separately configured,</text>
+<text x="668" y="2489" font-size="22" fill="#35525c" font-weight="400">approved AF3 workflow.</text>
+<text x="668" y="2532" font-size="22" fill="#35525c" font-weight="400">Output: Additional structural</text>
+<text x="668" y="2561" font-size="22" fill="#35525c" font-weight="400">evidence for review.</text>
+<text x="668" y="2604" font-size="22" fill="#35525c" font-weight="400">User: Assess whether to iterate or</text>
+<text x="668" y="2633" font-size="22" fill="#35525c" font-weight="400">move toward testing.</text>
+<text x="668" y="2676" font-size="22" fill="#35525c" font-weight="400">Flow: Return to results review.</text>
+<rect x="1326.5" y="2120" width="3" height="40" fill="#66868e"/>
+<rect x="900" y="2158.5" width="428" height="3" fill="#66868e"/>
+<rect x="898.5" y="2160" width="3" height="92" fill="#66868e"/>
+<polygon points="900,2252 905,2240 895,2240" fill="#66868e"/>
+<rect x="1208" y="2252" width="520" height="512" rx="18" fill="#efecf9" stroke="#c7d8dd" stroke-width="2"/>
+<rect x="1234" y="2276" width="44" height="5" rx="2" fill="#7a63ad"/>
+<text x="1236" y="2317" font-size="27" fill="#173b46" font-weight="700">C. Propose a wet-lab set</text>
+<text x="1236" y="2359" font-size="22" fill="#35525c" font-weight="400">Input: Qualified candidates, case</text>
+<text x="1236" y="2388" font-size="22" fill="#35525c" font-weight="400">criteria and testing capacity.</text>
+<text x="1236" y="2431" font-size="22" fill="#35525c" font-weight="400">Studio: Propose unique candidates</text>
+<text x="1236" y="2460" font-size="22" fill="#35525c" font-weight="400">balancing predicted performance,</text>
+<text x="1236" y="2489" font-size="22" fill="#35525c" font-weight="400">diversity and learning.</text>
+<text x="1236" y="2532" font-size="22" fill="#35525c" font-weight="400">Output: Sequences, ranking rationale</text>
+<text x="1236" y="2561" font-size="22" fill="#35525c" font-weight="400">and questions to test.</text>
+<text x="1236" y="2604" font-size="22" fill="#35525c" font-weight="400">User: Finalize candidates and</text>
+<text x="1236" y="2633" font-size="22" fill="#35525c" font-weight="400">controls for experimental testing.</text>
+<text x="1236" y="2676" font-size="22" fill="#35525c" font-weight="400">Flow: Experimental results can inform</text>
+<text x="1236" y="2705" font-size="22" fill="#35525c" font-weight="400">a future round.</text>
+<rect x="1326.5" y="2120" width="3" height="40" fill="#66868e"/>
+<rect x="1328" y="2158.5" width="140" height="3" fill="#66868e"/>
+<rect x="1466.5" y="2160" width="3" height="92" fill="#66868e"/>
+<polygon points="1468,2252 1473,2240 1463,2240" fill="#66868e"/>
+<rect x="30" y="2506.5" width="9" height="3" fill="#167d83"/>
+<rect x="46" y="2506.5" width="9" height="3" fill="#167d83"/>
+<rect x="62" y="2506.5" width="9" height="3" fill="#167d83"/>
+<rect x="28.5" y="480" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="496" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="512" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="528" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="544" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="560" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="576" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="592" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="608" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="624" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="640" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="656" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="672" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="688" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="704" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="720" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="736" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="752" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="768" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="784" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="800" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="816" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="832" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="848" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="864" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="880" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="896" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="912" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="928" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="944" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="960" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="976" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="992" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1008" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1024" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1040" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1056" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1072" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1088" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1104" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1120" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1136" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1152" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1168" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1184" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1200" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1216" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1232" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1248" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1264" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1280" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1296" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1312" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1328" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1344" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1360" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1376" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1392" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1408" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1424" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1440" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1456" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1472" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1488" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1504" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1520" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1536" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1552" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1568" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1584" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1600" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1616" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1632" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1648" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1664" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1680" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1696" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1712" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1728" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1744" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1760" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1776" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1792" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1808" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1824" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1840" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1856" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1872" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1888" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1904" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1920" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1936" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1952" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1968" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="1984" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2000" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2016" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2032" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2048" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2064" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2080" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2096" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2112" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2128" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2144" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2160" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2176" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2192" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2208" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2224" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2240" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2256" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2272" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2288" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2304" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2320" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2336" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2352" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2368" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2384" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2400" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2416" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2432" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2448" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2464" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2480" width="3" height="9" fill="#167d83"/>
+<rect x="28.5" y="2496" width="3" height="9" fill="#167d83"/>
+<rect x="30" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="46" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="62" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="78" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="94" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="110" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="126" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="142" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="158" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="174" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="190" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="206" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="222" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="238" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="254" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="270" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="286" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="302" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="318" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="334" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="350" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="366" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="382" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="398" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="414" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="430" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="446" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="462" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="478" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="494" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="510" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="526" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="542" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="558" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="574" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="590" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="606" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="622" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="638" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="654" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="670" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="686" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="702" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="718" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="734" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="750" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="766" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="782" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="798" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="814" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="830" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="846" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="862" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="878" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="894" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="910" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="926" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="942" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="958" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="974" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="990" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1006" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1022" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1038" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1054" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1070" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1086" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1102" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1118" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1134" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1150" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1166" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1182" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1198" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1214" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1230" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1246" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1262" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1278" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1294" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1310" y="478.5" width="9" height="3" fill="#167d83"/>
+<rect x="1326" y="478.5" width="2" height="3" fill="#167d83"/>
+<rect x="1326.5" y="480" width="3" height="9" fill="#167d83"/>
+<rect x="1326.5" y="496" width="3" height="9" fill="#167d83"/>
+<rect x="1326.5" y="512" width="3" height="3" fill="#167d83"/>
+<polygon points="1328,515 1333,503 1323,503" fill="#167d83"/>
+<rect x="1160" y="2506.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1176" y="2506.5" width="8" height="3" fill="#a17b35"/>
+<rect x="1182.5" y="2150" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2166" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2182" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2198" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2214" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2230" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2246" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2262" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2278" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2294" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2310" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2326" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2342" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2358" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2374" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2390" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2406" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2422" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2438" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2454" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2470" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2486" width="3" height="9" fill="#a17b35"/>
+<rect x="1182.5" y="2502" width="3" height="6.0" fill="#a17b35"/>
+<rect x="1184" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1200" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1216" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1232" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1248" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1264" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1280" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1296" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1312" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1328" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1344" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1360" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1376" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1392" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1408" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1424" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1440" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1456" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1472" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1488" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1504" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1520" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1536" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1552" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1568" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1584" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1600" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1616" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1632" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1648" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1664" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1680" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1696" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1712" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1728" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1744" y="2148.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1760" y="2148.5" width="8" height="3" fill="#a17b35"/>
+<rect x="1766.5" y="1958.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="1974.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="1990.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="2006.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="2022.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="2038.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="2054.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="2070.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="2086.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="2102.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="2118.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1766.5" y="2134.0" width="3" height="9" fill="#a17b35"/>
+<rect x="1728" y="1956.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1744" y="1956.5" width="9" height="3" fill="#a17b35"/>
+<rect x="1760" y="1956.5" width="8" height="3" fill="#a17b35"/>
+<polygon points="1728,1958.0 1740,1963.0 1740,1953.0" fill="#a17b35"/></g></svg>

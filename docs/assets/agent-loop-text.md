@@ -1,102 +1,104 @@
 # Binder Studio diagram text
 
-Edit the wording below, keeping the section headings. In each box section, the first line is the box title; subsequent lines are body text. Line breaks are the current image line breaks. Send back edited sections or describe a layout change; longer text may need a layout adjustment.
+Each section contains a title followed by the lines or labeled fields shown in its box. Edit wording here and regenerate with `python scripts/draw_architecture.py`. Longer text is wrapped automatically. Render the PNG with `magick -background none docs/assets/agent-loop.svg docs/assets/agent-loop.png`.
 
-Regenerate the SVG with `python scripts/draw_architecture.py` from the repository root. Refresh the PNG with `magick -background none docs/assets/agent-loop.svg docs/assets/agent-loop.png`.
+## heading
+How Binder Studio works
+Define an experiment, design candidates, evaluate predictions, and choose the next step.
 
-## eyebrow
+## ui
+Browser UI
+Set up experiments, inspect structures, review and approve plans.
 
-BINDER STUDIO / HOW THE LOOP WORKS
+## notebook
+Python notebook
+Configure experiments, execute approved steps, and inspect the same results.
 
-## title
+## shared
+Two interfaces. One engine. The same campaigns and saved evidence.
 
-From a proposed experiment to an inspectable decision
-
-## subtitle
-
-One campaign engine. Two interfaces. Every round retains its inputs, evidence and limits.
-
-## researcher
-
-Researcher · UI or notebook
-Set target, controls and limits
-Inspect evidence; approve one plan
-Continue, revise or stop
-
-## adviser
-
-AI adviser · propose, audit, review
-Reads supplied sources and saved scientific evidence
-Proposes exact settings and a testable next experiment
-A separate audit checks the proposal before it becomes actionable
-
-## ask
-
-ask
+## define
+1. Define the experiment
+Input: Target, binding site, reference evidence and constraints.
+User: Select the case, goals, controls and limits.
+Studio: Load the case and check required inputs.
+Output: A configured case ready for planning.
 
 ## plan
+2. Propose and audit a plan
+Input: Case, user instructions and previous results.
+Studio: Propose specific settings and a rationale; separately audit the proposal.
+Output: An experiment plan and audit findings.
+User: Revise, approve or stop.
 
-plan
-
-## engine
-
-Campaign engine · execution authority
-Validate the approved plan · reserve budget · freeze case settings
-Submit bounded jobs · retain request identity · recover interrupted work
-Both interfaces use these same operations and saved records
-
-## approval
-
-explicit approval
+## launch
+3. Launch the approved experiment
+Input: Approved plan and execution limits.
+Studio: Validate the plan, reserve the allowance, save settings and coordinate tools.
+Output: A tracked experiment with progress and saved results.
+User: Monitor progress or request a stop. Approved tool steps proceed automatically.
 
 ## rfdiffusion
-
-NVIDIA · RFdiffusion
-Generate binder backbones
-Condition on target/hotspots
+4. Generate backbones
+RFdiffusion via NVIDIA
+Input: Target structure, hotspots and design settings.
+Studio: Generate candidate binder backbones.
+Output: Proposed 3-D binder structures.
+User: Inspect if needed; successful outputs advance.
 
 ## proteinmpnn
-
-Local · ProteinMPNN
-Design amino-acid sequences
-Keep backbone provenance
+5. Design sequences
+ProteinMPNN
+Input: Binder backbones and sequence settings.
+Studio: Propose amino-acid sequences for each backbone.
+Output: Sequences linked to their designed structures.
+User: Inspect if needed; successful outputs advance.
 
 ## boltz
-
+6. Predict structures
 Boltz
-Predict binder folding
-Predict target–binder complexes
+Input: Candidate sequences and target protein.
+Studio: Predict binder folds and target–binder complexes.
+Output: Structures, confidence and interface geometry.
+User: Inspect if needed; evidence advances to assessment.
 
-## execution
-
-approved scientific execution
-
-## af3
-
-Optional · AlphaFold 3
-Separate enablement
-Prediction and lifecycle checks
-
-## assessment
-
-Assess candidates against the frozen case
-Folding and site-placement checks; explicit pass / reject / hold
-Occlusion and target panels only when the case supplies them
-Retain raw measurements, controls and missing evidence
-
-## evidence
-
-Saved evidence · one shared workspace
-Structures · sequences · all samples · stage decisions
-Settings · source hashes · reservations · request receipts
-UI and notebook inspect the same campaign
+## assess
+7. Assess candidates
+Input: Predictions, controls and predefined criteria.
+Studio: Apply checks, record pass/reject/hold decisions and flag missing evidence.
+Output: Candidate decisions with supporting measurements.
+User: Inspect which candidates passed or failed, and why.
 
 ## review
+8. Review and recommend
+Input: Current results, earlier rounds and experiment goals.
+Studio: Compare evidence and uncertainties; recommend a next step with rationale.
+Output: A proposed action and expected learning.
+User: Revise, approve or stop.
 
-Review → propose the next experiment
-Results return to the adviser and researcher; a recommendation does not
-authorize another round. New execution needs explicit approval.
+## branch-label
+Choose the next step after review and approval
 
-## footer
+## iterate
+A. Another design round
+Input: What worked, failed or remains uncertain.
+Studio: Propose changes to hotspots, backbones, sequences, temperature or other settings.
+Output: A new plan with limits and expected learning.
+User: Approve or revise. A new target starts a new case.
+Flow: Return to planning.
 
-MBP demo: actual saved results, read-only, no API keys. AF3 is optional; panel discovery remains incomplete.
+## af3
+B. AlphaFold 3 check
+Input: Selected candidates and a question to investigate.
+Studio: Prepare an AF3 panel; run through the separately configured, approved AF3 workflow.
+Output: Additional structural evidence for review.
+User: Assess whether to iterate or move toward testing.
+Flow: Return to results review.
+
+## wetlab
+C. Propose a wet-lab set
+Input: Qualified candidates, case criteria and testing capacity.
+Studio: Propose unique candidates balancing predicted performance, diversity and learning.
+Output: Sequences, ranking rationale and questions to test.
+User: Finalize candidates and controls for experimental testing.
+Flow: Experimental results can inform a future round.
