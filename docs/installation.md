@@ -13,6 +13,8 @@ python -m pip install -e '.[demo]'
 
 `demo` installs scientific structure readers and Jupyter. The basic package can open the application and inspect local reference records without those extras, but the 3-D prediction viewer and full demo notebook require `demo`.
 
+After installation, [open a new workspace](../README.md#open-a-new-workspace) or [import the saved demo once](../README.md#explore-the-saved-mbp-demo). Reopening either workspace only requires the web launch command.
+
 For live predictions, also install:
 
 ```sh

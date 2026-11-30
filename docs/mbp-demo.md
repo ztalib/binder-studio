@@ -2,7 +2,21 @@
 
 MBP (maltose-binding protein) is the target. The known off7 binder and deposited 1SVX complex provide a reference interface. Published SPR observations supply experimental control context. New designs in this bundle are computational predictions.
 
-Import using `python -m binder_studio.demo --workspace .studio-demo`. Then launch the UI with `--workspace .studio-demo`, or execute `notebooks/mbp_demo.ipynb`. The bundle is hash-checked before import and existing workspaces are never overwritten.
+Import once into a new or empty directory:
+
+```sh
+python -m binder_studio.demo --workspace .studio-demo && python -m binder_studio.web --workspace .studio-demo --port 8766
+```
+
+For subsequent visits, activate your environment and launch the existing workspace directly:
+
+```sh
+python -m binder_studio.web --workspace .studio-demo --port 8766
+```
+
+“Choose a new empty workspace” means the import destination already contains files. Reopen an existing imported demo with the command above, or choose an unused path for a fresh import. Stop any server already using port 8766 with Control+C before switching workspaces.
+
+You can also execute `notebooks/mbp_demo.ipynb` against the imported workspace. The bundle is hash-checked before import and existing workspaces are never overwritten.
 
 ## What to inspect
 

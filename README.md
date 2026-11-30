@@ -2,30 +2,72 @@
 
 An experimental workbench for **iterative protein-binder design**. Use a browser or Python notebook to prepare experiments, inspect predicted structures, understand candidate decisions and review the next proposed round.
 
-**Start with the real MBP/off7 demonstration.** Six recorded design rounds, known-binder controls, saved predictions and an AI-proposed follow-up. No API keys or paid compute required to explore it.
+**Start with a new workspace for your own experiments**, or explore the included MBP/off7 demonstration with six recorded design rounds, controls and saved predictions.
 
 ![The agent and scientific execution loop](docs/assets/agent-loop.svg)
 
 The adviser proposes and audits a plan. The campaign engine validates approval, reserves the budget, runs the scientific tools and records evidence. A new recommendation does not automatically authorize another experiment. [How the loop works](docs/architecture.md).
 
-## Try the saved MBP demo
+## Install
 
-macOS or Linux, **Python 3.11 or 3.12** and Git. Start from the root of your fresh clone. Windows is not currently supported (`fcntl` is used for process locks).
+Use macOS or Linux, **Python 3.11 or 3.12**, and Git. Windows is not currently supported (`fcntl` is used for process locks). Clone the repository into a new folder and run the following from its root:
 
 ```sh
+git clone https://github.com/ztalib/binder-studio.git
+cd binder-studio
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e '.[demo]'
-python -m binder_studio.demo --workspace .studio-demo
+```
+
+If you already cloned the repository, start with the environment commands inside that checkout. The `demo` dependency extra installs the structure viewers and notebook dependencies. Installing it does not import a campaign.
+
+## Open a new workspace
+
+```sh
+python -m binder_studio.web --workspace .studio-live --port 8766
+```
+
+Open **http://127.0.0.1:8766**. On first use, Studio creates an empty workspace at `.studio-live`. Choose **New campaign** to start your own experiment. Opening the empty workspace requires no API keys. Before asking the adviser or running predictions, follow [configuration](docs/configuration.md) and [the live walkthrough](docs/running-campaigns.md) for credentials, provider dependencies and budget approval.
+
+The same workspace is accessible from `notebooks/manual.ipynb` after setup. Both interfaces use the same campaigns and results.
+
+### Reopen your workspace
+
+Stop the server with **Control+C**. To reopen it later, run these commands from the checkout root:
+
+```sh
+source .venv/bin/activate
+python -m binder_studio.web --workspace .studio-live --port 8766
+```
+
+The workspace path determines what you open. Reusing `.studio-live` resumes its saved campaigns. For another empty workspace, choose an unused path, for example `--workspace .studio-project-2`.
+
+## Explore the saved MBP demo
+
+The demo is an optional, read-only workspace with saved results. Exploring it requires no API keys or paid compute. Stop any UI server already using port 8766 before switching workspaces.
+
+### First-time demo import — run once
+
+From the checkout root, with the environment active:
+
+```sh
+python -m binder_studio.demo --workspace .studio-demo && python -m binder_studio.web --workspace .studio-demo --port 8766
+```
+
+The server starts only after a successful import. The destination must be new or empty. If you see **“Choose a new empty workspace”**, that directory already contains files. For a previously imported demo, use the reopening command below. For another clean import, choose an unused path and use that same path for both commands.
+
+### Reopen an imported demo
+
+```sh
+source .venv/bin/activate
 python -m binder_studio.web --workspace .studio-demo --port 8766
 ```
 
-Open **http://127.0.0.1:8766**. Choose the saved MBP campaign, then **Review**. Inspect round 6, candidate 2, and **View protein**. Earlier rounds and controls remain available. The banner identifies this workspace as read-only; pending historical proposals cannot execute.
+Open **http://127.0.0.1:8766**. Confirm the read-only demo banner, choose the saved MBP campaign, then **Review**. Inspect round 6, candidate 2, and **View protein**. Earlier rounds and controls remain available.
 
 The last round has four candidates, one computational shortlist and three site-placement rejections. The shortlisted candidate reaches one of seven selected target residues across samples, versus six for the matched off7 control. **This is a minimum computational screen, not measured binding.** [Demo guide and expected results](docs/mbp-demo.md).
-
-Stop the server with Ctrl+C. Reopening the workspace reuses the same saved evidence. To re-import, choose a new empty directory; existing campaigns are never overwritten.
 
 ## Open the same demo in a notebook
 
