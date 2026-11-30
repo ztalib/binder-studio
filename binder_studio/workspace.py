@@ -45,6 +45,25 @@ def create_campaign(workspace, case="mbp", name=None):
     return state
 
 
+def create_target_campaign(
+    workspace, objective, *, name=None, accession=None, chain=""
+):
+    """Create a brief-only draft and optionally import its public target; no model calls."""
+    from .target_import import import_target
+
+    store, _, _ = open_workspace(workspace)
+    state = store.create(
+        dict(objective=objective, rounds=[], metadata={"workflow": "new_target"}),
+        dict(rounds=2, requests=3, seconds=300),
+        name=name,
+    )
+    return (
+        import_target(store, state["id"], state["version"], accession, chain)
+        if accession
+        else state
+    )
+
+
 def run_pending(agents, run_id, *, max_seconds=600, poll_seconds=5):
     """Advance an already approved run without a web server; never authorizes work."""
     from .decisions import advance

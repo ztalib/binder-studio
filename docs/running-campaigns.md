@@ -1,4 +1,4 @@
-# Run a new MBP campaign
+# Run a new campaign
 
 Complete [installation](installation.md) and [configuration](configuration.md) first. Saved demo workspaces are read-only. New executions use their own workspace and budget.
 
@@ -14,6 +14,8 @@ python -m binder_studio.web --workspace .studio-live --port 8766
 ```
 
 The initialization command imports public local reference evidence only: zero model calls and zero predictions. If you prefer, create a campaign from New campaign in the UI and import its reference steps there. Do not repeatedly initialize unless you want separate campaigns.
+
+For a new protein target, use **New campaign → My own target** instead of the MBP initialization command above. Save your objective, then import the primary PDB ID and chain in Discover. Do not run the MBP initializer for another target.
 
 ## UI path
 

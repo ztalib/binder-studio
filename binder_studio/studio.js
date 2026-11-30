@@ -52,10 +52,10 @@ function show(state) {
   $("title").textContent = state.case.objective;
   $("campaignHeading").textContent = state.display?.label || "Campaign";
   $("reason").textContent = state.reason;
-  $("proposal").textContent = closed
+  $("proposal").textContent = (closed || !plan)
     ? ""
     : "Round " + (done + 1) + " · " + plan.label;
-  $("why").textContent = closed
+  $("why").textContent = (closed || !plan)
     ? ""
     : plan.reason +
       " Next checkpoint: " +
@@ -155,7 +155,7 @@ function sourceLink(label, url) {
     : escapeText(label);
 }
 function caseDetails(data) {
-  if (!data) return "";
+  if (!data || !data.roles) return "";
   return (
     "<h2>" +
     escapeText(data.title) +
@@ -204,7 +204,9 @@ function chooseCase() {
   $("campaignName").value = draftCase?.metadata?.title || "New campaign";
   $("plans").value = JSON.stringify(draftCase?.rounds || [], null, 2);
   $("casePreview").innerHTML = caseDetails(draftCase?.metadata);
-  $("planEditor").open = !draftCase;
+  $("planEditor").open = false;
+  $("planEditor").hidden = !draftCase;
+  $("roundCap").closest("details").hidden = !draftCase;
 }
 async function setup() {
   const [cases, example] = await Promise.all([
@@ -214,7 +216,7 @@ async function setup() {
   catalogue = [...cases];
   if (example) catalogue.push({ id: "", case: example });
   $("caseChoice").innerHTML =
-    catalogue
+    '<option value="custom">My own target (start here)</option>' + catalogue
       .map(
         (c) =>
           '<option value="' +
@@ -223,7 +225,7 @@ async function setup() {
           escapeText(c.case.metadata?.title || "Synthetic walkthrough") +
           "</option>",
       )
-      .join("") + '<option value="custom">Custom local records</option>';
+      .join("");
   chooseCase();
   $("setup").hidden = false;
   $("campaignHeading").classList.remove("sr-only");
@@ -252,7 +254,8 @@ $("settings").onsubmit = async (e) => {
       case_id: $("caseChoice").value === "custom" ? "" : $("caseChoice").value,
       case: {
         objective: $("objective").value,
-        rounds: JSON.parse($("plans").value),
+        rounds: draftCase ? JSON.parse($("plans").value) : [],
+        ...(!draftCase ? {metadata: {workflow: "new_target"}} : {}),
       },
       limits: {
         rounds: $("roundCap").valueAsNumber,
@@ -438,7 +441,7 @@ function showEvidence(state) {
             )
             .join("") +
           "</details>";
-      if (r.patch)
+      if (r.patch && r.operation !== "target_surface")
         contents =
           "<p><strong>Target patch at " +
           r.cutoff_angstrom +
@@ -464,6 +467,8 @@ function showEvidence(state) {
             )
             .join("\n") +
           "</pre></details>";
+      if (r.operation === "target_surface")
+        contents = `<p>${escapeText(r.method)}</p><details><summary>Exposed residues · prepared ID → original author ID</summary><p>${r.patch.map(x => escapeText(`${x.residue} → ${x.author_residue} (${x.name}, relative exposure ${x.rsasa})`)).join(" · ")}</p></details>`;
       if (r.measurements)
         contents =
           "<table><thead><tr><th>Control</th><th>Reported observation</th><th>Basis</th></tr></thead><tbody>" +
@@ -546,7 +551,7 @@ const designFields = {
 function showPreparation(state) {
   const defaults = state.case.design_defaults;
   const available = Object.values(state.evidence || {}).some(
-    (r) => r.operation === "interface_contacts",
+    (r) => ["interface_contacts", "target_surface"].includes(r.operation),
   );
   $("preparationSection").hidden =
     !defaults || !available || state.status === "running";

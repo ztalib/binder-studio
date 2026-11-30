@@ -321,6 +321,19 @@ def handler(store, workspace, example, cases_dir=None):
                             timezone=data.get("timezone"),
                         ),
                     )
+                if self.path == "/api/target/import":
+                    from .target_import import import_target
+
+                    return self.send(
+                        200,
+                        import_target(
+                            store,
+                            data["id"],
+                            data["version"],
+                            data["accession"],
+                            data.get("chain", ""),
+                        ),
+                    )
                 if self.path == "/api/campaigns/rename":
                     return self.send(
                         200, store.rename(data["id"], data["version"], data["name"])

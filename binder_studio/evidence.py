@@ -6,7 +6,12 @@ import math
 from pathlib import Path
 
 EVALUATOR_VERSION = "reference-evidence-1"
-OPERATIONS = {"coordinate_inventory", "interface_contacts", "published_observation"}
+OPERATIONS = {
+    "coordinate_inventory",
+    "interface_contacts",
+    "published_observation",
+    "target_surface",
+}
 
 
 def digest(value):
@@ -46,6 +51,8 @@ def validate_evidence(case, assets):
             if operation == "published_observation"
             else {"asset", "target_chain", "reference_chain"}
         )
+        if operation == "target_surface":
+            extra = {"asset", "source_asset", "target_chain"}
         if operation == "interface_contacts":
             extra.add("cutoff_angstrom")
         if operation not in OPERATIONS or set(spec) != common | extra:
@@ -55,12 +62,17 @@ def validate_evidence(case, assets):
         if not spec["source"].startswith("https://"):
             raise ValueError("Evidence sources must use HTTPS.")
         if operation != "published_observation":
-            if spec["asset"] not in assets:
+            if spec["asset"] not in assets or (
+                operation == "target_surface" and spec["source_asset"] not in assets
+            ):
                 raise ValueError("Evidence asset is missing.")
-            chains = (spec["target_chain"], spec["reference_chain"])
-            if (
-                any(not isinstance(c, str) or len(c) != 1 for c in chains)
-                or chains[0] == chains[1]
+            chains = (
+                (spec["target_chain"],)
+                if operation == "target_surface"
+                else (spec["target_chain"], spec["reference_chain"])
+            )
+            if any(not isinstance(c, str) or len(c) != 1 for c in chains) or (
+                len(chains) == 2 and chains[0] == chains[1]
             ):
                 raise ValueError("Supply distinct single-character PDB chain roles.")
         if operation == "interface_contacts":
@@ -140,6 +152,23 @@ def evaluate(spec, assets):
         operation=operation,
         fingerprint=digest({"definition": spec, "evaluator": EVALUATOR_VERSION}),
     )
+    if operation == "target_surface":
+        from .target_import import surface_evidence
+
+        target, measured = surface_evidence(
+            assets[spec["source_asset"]], spec["target_chain"]
+        )
+        if hashlib.sha256(target.encode()).hexdigest() != spec["asset"]:
+            raise ValueError(
+                "Prepared target differs from the preserved source mapping."
+            )
+        return dict(
+            result,
+            **measured,
+            kind="Calculated geometry, not binding evidence",
+            source_sha256=spec["source_asset"],
+            target_sha256=spec["asset"],
+        )
     if operation == "published_observation":
         return dict(
             result,

@@ -5,7 +5,7 @@ agentDialog.innerHTML =
   '<div class="dialog-head"><h2>Discuss the next step</h2><button data-close-dialog aria-label="Close discussion">Close</button></div><div id="decisionReason"></div><div id="agentDiscussion"></div>';
 document.body.append(agentDialog);
 const agentPanel = $("agentDiscussion");
-agentPanel.innerHTML = `<div id="agentLimitNotice" role="status"></div><form id="agentForm"><select id="agentMode" aria-label="Agent role" hidden><option value="discovery">Discovery</option><option value="adviser">Adviser</option></select><label for="agentMessage">Your question</label><textarea id="agentMessage" rows="3" maxlength="4000" required placeholder="Ask about these results…"></textarea><input id="agentFresh" type="checkbox" hidden><button class="primary" id="agentSend">Send</button></form><p id="agentActivity" role="status"></p><details><summary>Conversation history</summary><div id="agentHistory"></div></details>`;
+agentPanel.innerHTML = `<div id="agentLimitNotice" role="status"></div><form id="agentForm"><select id="agentMode" aria-label="Agent role" hidden><option value="discovery">Discovery</option><option value="adviser">Adviser</option></select><label for="agentMessage">Your question</label><textarea id="agentMessage" rows="3" maxlength="4000" required placeholder="What should we test next, and why?"></textarea><input id="agentFresh" type="checkbox" hidden><button class="primary" id="agentSend">Send</button></form><p id="agentActivity" role="status"></p><details><summary>Conversation history</summary><div id="agentHistory"></div></details>`;
 const agentConfigText = document.createElement("p");
 agentConfigText.id = "agentConfig";
 $("aiModel").append(agentConfigText);

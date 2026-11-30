@@ -94,7 +94,7 @@ for (const [name, title, home] of [
       row.querySelector('[type="submit"]').hidden = true;
       row.querySelector("[data-key-edit]").hidden = false;
       row.querySelector(".key-message").textContent =
-        "Updated for this session.";
+        "Saved for this server session only. Add it to .env to keep it after restart or use it in a notebook.";
       await window.refreshConnectionStatus();
     } catch (err) {
       row.querySelector(".key-message").textContent = err.message;
@@ -185,7 +185,7 @@ shell.innerHTML = `<aside class="workflow-rail"><nav id="workflowNav" aria-label
 <button data-step="review">5 · Review</button><small class="return-loop">↳ Next round → Plan</small></nav></aside>
 <div class="workflow-content"><p id="campaignStatus" class="campaign-status" role="status"></p>
 <div id="panel-setup" hidden><section><h2>Objective</h2><p id="savedObjective"></p><button data-step="discover" class="primary">Continue</button></section></div>
-<div id="panel-discover" hidden><section id="discoveryIntro"><h2>Target & controls</h2><button id="loadEvidence" class="primary">Load case evidence</button><p id="referenceStatus"></p><div id="discoveryChatHome"><button class="primary" data-recommend id="discoverRecommend" hidden>Analyze target</button><button class="text-button" data-discuss>Discuss</button><p id="discoveryDecisionStatus" role="status"></p></div></section><details id="targetEvidence"><summary>Inspect sources</summary><div id="discoveryEvidence"></div></details></div>
+<div id="panel-discover" hidden><section id="discoveryIntro"><h2>Target & controls</h2><form id="targetImportForm" hidden><p>Import the structure you want to design against. This downloads public coordinates and calculates exposed residues; it makes no paid model calls.</p><label>Target PDB ID<input id="targetPdb" placeholder="For example, 1ABC" maxlength="4" required></label><label>Protein chain<input id="targetChain" placeholder="Leave blank if there is only one protein chain" maxlength="1"></label><p>The first PDB ID in your brief is suggested. Confirm it is your primary target, not a backup or comparison.</p><button class="primary" id="importTarget">Import target structure</button><p id="targetImportStatus" role="status"></p></form><button id="loadEvidence" class="primary">Load case evidence</button><p id="referenceStatus"></p><div id="discoveryChatHome"><button class="primary" data-recommend id="discoverRecommend" hidden>Analyze target</button><button class="text-button" data-discuss>Discuss</button><p id="discoveryDecisionStatus" role="status"></p></div></section><details id="targetEvidence"><summary>Inspect sources</summary><div id="discoveryEvidence"></div></details></div>
 <div id="panel-plan" hidden><section id="planPreview"><h2>Plan</h2><p>Choose a next action in Review.</p></section><div id="planAllowances"></div><details id="manualPreparation"><summary>Manual preparation</summary></details></div>
 <div id="panel-run" hidden><section id="runProgress"></section><details id="runTechnical"><summary>Execution details</summary></details></div>
 <div id="panel-review" hidden><section id="campaignSummary"></section><section id="resultBlock"><h2>Runs & candidates</h2><div id="roundSummary"></div><div id="roundKey" class="results-key"></div><div id="visibleCandidates"></div></section><section id="currentRecommendation"></section><section id="controlResults"><h2>Predictor checks</h2><p class="muted">Shared across rounds: test whether Boltz and AF3 reproduce a known binder’s published binding position. These controls help judge predictor reliability.</p><div id="reviewResults"></div></section></div>
@@ -406,6 +406,17 @@ $("renameForm").onsubmit = async (e) => {
     notice(e);
   }
 };
+let targetFormCampaign = "";
+$("targetImportForm").onsubmit = async (event) => {
+  event.preventDefault();
+  $("importTarget").disabled = true;
+  $("targetImportStatus").textContent = "Downloading coordinates and calculating exposed residues…";
+  try {
+    show(await api("/api/target/import", {id:current.id, version:current.version, accession:$("targetPdb").value, chain:$("targetChain").value}));
+    $("notice").textContent = "";
+  } catch (err) { $("targetImportStatus").textContent = err.message; }
+  finally { $("importTarget").disabled = false; }
+};
 $("loadEvidence").onclick = async () => {
   try {
     show(
@@ -564,7 +575,7 @@ function renderActivity() {
     window.agentState?.campaign_id === current.id ? window.agentState : null;
   const last = a?.messages.at(-1),
     local = window.agentActivityState?.();
-  let label = designRounds.length ? "Ready for review" : "Ready to plan";
+  let label = designRounds.length ? "Ready for review" : Object.keys(current?.evidence || {}).length ? "Target ready · ask the adviser for a plan" : "Import target structure to continue";
   if ($("af3Status").dataset.active === "true") label = "AF3 running";
   else if (scientificRuns.some((r) => r.status === "running"))
     label = "Generating / predicting";
@@ -672,11 +683,19 @@ window.renderWorkspace = (state, runs) => {
   if ($("af3Status").dataset.active === "true")
     $("campaignStatus").textContent = $("af3Status").dataset.status;
   $("savedObjective").textContent = state.case.objective;
-  $("referenceStatus").textContent = state.completed.length
-    ? `${Object.keys(state.evidence || {}).length} sources loaded.`
+  const newTarget = state.case.metadata?.workflow === "new_target";
+  const hasTarget = Object.keys(state.evidence || {}).length > 0;
+  $("targetImportForm").hidden = !newTarget || hasTarget;
+  if (targetFormCampaign !== state.id) {
+    $("targetPdb").value = (state.case.objective.match(/\b[0-9][A-Za-z0-9]{3}\b/) || [""])[0].toUpperCase();
+    $("targetChain").value = "";
+    targetFormCampaign = state.id;
+  }
+  $("referenceStatus").textContent = newTarget && !hasTarget ? "Import your target to continue." : state.completed.length
+    ? `${Object.keys(state.evidence || {}).length} source${Object.keys(state.evidence || {}).length === 1 ? "" : "s"} loaded.`
     : "Begin with the case’s saved sources.";
-  $("discoverRecommend").hidden = !state.completed.length;
-  $("loadEvidence").hidden = !!state.completed.length;
+  $("discoverRecommend").hidden = !hasTarget;
+  $("loadEvidence").hidden = newTarget || !!state.completed.length;
   $("loadEvidence").disabled = state.status === "running";
   $("campaignSummary").innerHTML =
     `<p class="eyebrow">Status</p><h2>${latest ? `Round ${latest.number} · ${nowRunning ? "Running" : "Results ready"}` : "Ready to begin"}</h2><div class="status-counts"><span><strong>${latest?.candidates.filter((c) => c.status === "predicted").length || 0}</strong> predictions this round <small>· ${predictions.length} total</small></span><span id="overallActivity" role="status"></span></div>`;

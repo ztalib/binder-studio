@@ -135,12 +135,12 @@ class Agents:
         interface = next(
             r
             for r in campaign["evidence"].values()
-            if r["operation"] == "interface_contacts"
+            if r["operation"] in ("interface_contacts", "target_surface")
         )
         definition = next(
             r
             for r in campaign["case"]["evidence"].values()
-            if r["operation"] == "interface_contacts"
+            if r["operation"] in ("interface_contacts", "target_surface")
         )
         target, _ = prepare_target(
             self.store._asset(definition["asset"]), settings, interface
@@ -163,6 +163,13 @@ class Agents:
         """Match an explicitly configured case instrument; never default another target's biology."""
         from .case_spec import validate
 
+        from .target_import import diagnostic_protocol
+
+        diagnostic = (
+            diagnostic_protocol(self.store, key, settings) if settings else None
+        )
+        if diagnostic:
+            return diagnostic
         registry = self.profile.with_name("science-cases.json")
         if not registry.is_file() or not settings:
             return None
@@ -383,7 +390,14 @@ class Agents:
         context["runs"] = scientific_projection(context["runs"])
         # Atom coordinates are inspectable in the UI; pass measurements and fingerprints to the agent.
         for e in context["evidence"].values():
-            for k in ["atoms", "coordinates", "trace", "contacts", "chains"]:
+            for k in [
+                "atoms",
+                "coordinates",
+                "trace",
+                "contacts",
+                "chains",
+                "residue_map",
+            ]:
                 e.pop(k, None)
         from .analysis import af3_evidence, context_record, latest
 
@@ -760,12 +774,12 @@ class Agents:
         interface = next(
             e
             for e in campaign["evidence"].values()
-            if e["operation"] == "interface_contacts"
+            if e["operation"] in ("interface_contacts", "target_surface")
         )
         definition = next(
             e
             for e in campaign["case"]["evidence"].values()
-            if e["operation"] == "interface_contacts"
+            if e["operation"] in ("interface_contacts", "target_surface")
         )
         prepare_target(self.store._asset(definition["asset"]), settings, interface)
         return settings

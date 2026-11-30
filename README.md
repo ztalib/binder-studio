@@ -29,7 +29,7 @@ If you already cloned the repository, start with the environment commands inside
 ./run.sh new
 ```
 
-Open **http://127.0.0.1:8766**. On first use, Studio creates an empty workspace at `.studio-live`. Choose **New campaign** to start your own experiment. Opening the empty workspace requires no API keys. Before asking the adviser or running predictions, follow [configuration](docs/configuration.md) and [the live walkthrough](docs/running-campaigns.md) for credentials, provider dependencies and budget approval.
+Open **http://127.0.0.1:8766**. On first use, Studio creates an empty workspace at `.studio-live`. Choose **New campaign**, keep **My own target**, and describe what the binder should bind, do and avoid. Save the brief, then in **Discover** confirm the suggested PDB ID and protein chain and select **Import target structure**. Studio supports PDB and mmCIF downloads, preserves the original residue mapping and calculates exposed residues. No JSON or reference binder is needed. Opening the empty workspace requires no API keys. Before asking the adviser or running predictions, follow [configuration](docs/configuration.md) and [the live walkthrough](docs/running-campaigns.md) for credentials, provider dependencies and budget approval.
 
 The same workspace is accessible from `notebooks/manual.ipynb` after setup. Both interfaces use the same campaigns and results.
 
@@ -82,6 +82,9 @@ python -m jupyterlab notebooks/mbp_demo.ipynb
 Select the **Binder Studio** kernel and **Run All**. This reads `.studio-demo`; the UI server need not be running. If you imported elsewhere, set `STUDIO_DEMO_WORKSPACE` to that directory's absolute path before starting Jupyter. No execution flag or API key is needed.
 
 ## Run a new experiment
+
+For your own target, import the structure in **Discover**, then choose **Analyze target**. The adviser proposes and audits an initial design panel. Inspect its target, mapped hotspot residues, batch size and limitations in **Plan** before approving execution. The first custom-target pilot is **diagnostic only**: it measures folding and site placement, and cannot establish functional blocking, conformational selectivity, novelty or measured binding. Specialized comparison panels still require a prepared case.
+
 
 Create a **separate live workspace**, install the provider dependencies and configure your own credentials. Start with a small, explicitly budgeted MBP round. Follow [the live walkthrough](docs/running-campaigns.md) in either the UI or `notebooks/manual.ipynb`; both call the same engine. The notebook can advance an approved round without a browser server.
 

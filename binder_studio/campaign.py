@@ -33,10 +33,15 @@ def validate(case, limits):
         or not {"objective", "rounds"} <= set(case)
         or set(case)
         - {"objective", "rounds", "metadata", "assets", "evidence", "design_defaults"}
-        or not label(case["objective"])
+        or not isinstance(case["objective"], str)
+        or not 1 <= len(case["objective"].strip()) <= 8000
     ):
-        raise ValueError("Supply an objective and a list of rounds.")
-    if not isinstance(case["rounds"], list) or not 1 <= len(case["rounds"]) <= 100:
+        raise ValueError("Describe your objective in 1–8000 characters.")
+    minimum = 0 if case.get("metadata", {}).get("workflow") == "new_target" else 1
+    if (
+        not isinstance(case["rounds"], list)
+        or not minimum <= len(case["rounds"]) <= 100
+    ):
         raise ValueError("Supply between 1 and 100 rounds.")
     for plan in case["rounds"]:
         if not exact(plan, ("label", "reason", "records")) or not all(
@@ -243,6 +248,8 @@ class Campaigns:
                 )
                 self._event(state, state["reason"])
             elif action in ("one", "bounded") and status == "review":
+                if not state["case"]["rounds"]:
+                    raise ValueError("Import your target structure in Discover first.")
                 if state["deadline"] is None:
                     state["deadline"] = self.clock() + state["limits"]["seconds"]
                 if self.clock() >= state["deadline"]:
@@ -284,7 +291,7 @@ class Campaigns:
                 (
                     r
                     for r in state.get("evidence", {}).values()
-                    if r["operation"] == "interface_contacts"
+                    if r["operation"] in ("interface_contacts", "target_surface")
                 ),
                 None,
             )
@@ -293,7 +300,7 @@ class Campaigns:
             definition = next(
                 d
                 for d in state["case"]["evidence"].values()
-                if d["operation"] == "interface_contacts"
+                if d["operation"] in ("interface_contacts", "target_surface")
             )
             source = self._asset(definition["asset"])
             _, plan = prepare_target(source, settings, interface)
