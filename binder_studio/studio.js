@@ -158,7 +158,7 @@ function caseDetails(data) {
   if (!data || !data.roles) return "";
   return (
     "<h2>" +
-    escapeText(data.title) +
+    escapeText(data.title || "Your target") +
     "</h2><p>" +
     escapeText(data.description) +
     "</p>" +
@@ -190,6 +190,7 @@ function caseDetails(data) {
       )
       .join("") +
     "</ul>" +
+    (data.controls.length ? "" : "<p>No measured binder control supplied yet.</p>") +
     "<details><summary>Construct and sources</summary><p>" +
     escapeText(data.context) +
     "</p>" +
@@ -468,7 +469,7 @@ function showEvidence(state) {
             .join("\n") +
           "</pre></details>";
       if (r.operation === "target_surface")
-        contents = `<p>${escapeText(r.method)}</p><details><summary>Exposed residues · prepared ID → original author ID</summary><p>${r.patch.map(x => escapeText(`${x.residue} → ${x.author_residue} (${x.name}, relative exposure ${x.rsasa})`)).join(" · ")}</p></details>`;
+        contents = `<details><summary>Exposed residues · prepared ID → original author ID</summary><p>${r.patch.map(x => escapeText(`${x.residue} → ${x.author_residue} (${x.name}, relative exposure ${x.rsasa})`)).join(" · ")}</p></details>`;
       if (r.measurements)
         contents =
           "<table><thead><tr><th>Control</th><th>Reported observation</th><th>Basis</th></tr></thead><tbody>" +

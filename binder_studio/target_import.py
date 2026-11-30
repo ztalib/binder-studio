@@ -73,16 +73,18 @@ def surface_evidence(source, chain):
     _, residues, _, missing, heterogens = read_pdb(source)
     missing = cif_missing or missing
     protein = {c for c, _ in residues}
+    chain_choices = ", ".join(
+        f"{c} ({sum(1 for role, _ in residues if role == c)} resolved residues)"
+        for c in sorted(protein)
+    )
     if not chain:
         if len(protein) != 1:
             raise ValueError(
-                "Choose a target chain. Available chains: " + ", ".join(sorted(protein))
+                "Choose a target chain. Available chains: " + chain_choices
             )
         chain = next(iter(protein))
     if chain not in protein:
-        raise ValueError(
-            "Chain not found. Available chains: " + ", ".join(sorted(protein))
-        )
+        raise ValueError("Chain not found. Available chains: " + chain_choices)
     ids = [r for c, r in residues if c == chain]
     if not 20 <= len(ids) <= 1000:
         raise ValueError("Choose a protein chain with 20–1000 resolved residues.")
@@ -234,6 +236,7 @@ def import_target(store, key, version, accession, chain=""):
         case = current["case"]
         metadata = case["metadata"]
         metadata.update(
+            title=f"{accession} · target preparation",
             description="New target: diagnostic design pilot",
             roles=[
                 dict(
