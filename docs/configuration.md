@@ -17,6 +17,27 @@ The UI loads `.env` from its working directory. The supplied notebooks also chec
 
 Keys entered through the UI Settings form update that server process only; they do not update `.env` or a separate notebook kernel. Use `.env` or the same shell exports for both interfaces when sharing credentials.
 
+## Get provider keys for live work
+
+The saved demo needs no keys. For live generation and predictions, create your own provider accounts:
+
+| Provider | Where to get access | Studio setting |
+|---|---|---|
+| NVIDIA RFdiffusion | Sign in or register on the [RFdiffusion model page](https://build.nvidia.com/ipd/rfdiffusion), then choose **Get API Key**. | `NVIDIA_API_KEY` |
+| Boltz hosted predictions | Start with the [Boltz API quickstart and console signup](https://api.boltz.bio/docs/api/), then follow the [API-key authentication guide](https://api.boltz.bio/docs/api/guides/authentication/). | `BOLTZ_API_KEY` |
+
+Enter each key in **More → Settings**, or set the matching variable in your local `.env` for both the UI and notebook. Studio uses the hosted Boltz API; installing a local Boltz model does not configure this connection. New adviser calls also need the `OPENAI_API_KEY` listed above.
+
+Check provider access, available credits, billing and rate limits before running. Studio's campaign budget does not purchase provider credits or change provider account limits.
+
+## Optional Google Cloud / AlphaFold 3
+
+Google Cloud and AF3 are not required for the saved demo or the standard MBP loop. AF3 is separately enabled; its complete selection-to-review workflow in the updated UI loop is not yet qualified.
+
+This integration needs your own Google Cloud project with billing, appropriate permissions, [Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc), model access and regional accelerator quota. It does not use a single `AF3_API_KEY`, and no cloud credentials, model access or deployment resources are bundled with Studio.
+
+Follow the [optional AF3 setup and readiness guide](af3.md) before preparing a deployment. It covers the read-only readiness check, separately approved deployment plan and shutdown checks. Cloud deployment can incur charges independently of prediction requests; Studio's internal budget is not a hard cloud billing cutoff.
+
 ## Workspace and model profile
 
 The workspace contains the campaign database, run artifacts, agent records and local configuration. The UI's explicit `--workspace` wins over `STUDIO_WORKSPACE`. The notebook must point to the same directory; use an absolute path when launching from different directories.
