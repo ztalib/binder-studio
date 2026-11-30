@@ -586,6 +586,8 @@ function renderActivity() {
         ? last.phase_label || "Reviewing results"
         : "Reviewing results");
   else if (last?.status === "blocked") label = "Agent review needs attention";
+  else if (a?.decision_current && a?.decision_options?.run_design?.id)
+    label = "Plan ready · inspect it in Plan";
   else if (current.status === "running") label = "Loading source evidence";
   $("overallActivity").textContent = label;
   $("campaignStatus").textContent = label;
@@ -742,6 +744,7 @@ window.renderWorkspace = (state, runs) => {
       progressByName[li.querySelector("strong").textContent] =
         li.querySelector("span").textContent.match(/\d+\s*\/\s*\d+/)?.[0] ||
         "Not run";
+    if (progressByName.Sequences) progressByName.Sequences += " batches";
     progressByName["Binding-site placement"] = progressByName.Assessment;
     inner.remove();
   }
@@ -755,9 +758,16 @@ window.renderWorkspace = (state, runs) => {
     const report = agent?.stage_reports?.[`${designRun.id}:${designRun.round}`];
     for (const s of report?.stages || []) {
       if (["backbones", "sequences"].includes(s.stage)) continue;
-      progressByName[s.name] = s.skipped === s.candidates && s.candidates ? "Skipped" : s.optional ? "Optional" : s.not_applicable === s.candidates && s.candidates ? "Not applicable" : `${s.measured} / ${s.candidates}`;
+      progressByName[s.name] = s.skipped === s.candidates && s.candidates ? "Skipped" : s.optional ? "Optional" : s.not_applicable === s.candidates && s.candidates ? "Not applicable" : s.candidates ? `${s.measured} / ${s.candidates}` : "Waiting for candidates";
     }
-    if (report) $("runProgress").insertAdjacentHTML("beforeend", `<div class="table-scroll"><table class="stage-counts"><thead><tr><th>Stage</th><th>Candidates</th><th>Complete</th><th>Rejected</th><th>Skipped</th><th>Missing</th></tr></thead><tbody>${report.stages.map(s => `<tr><th>${escapeText(s.name)}</th><td>${s.candidates}</td><td>${s.optional ? "Optional" : s.not_applicable === s.candidates && s.candidates ? "Not applicable" : s.measured}</td><td>${s.rejected}</td><td>${s.skipped || 0}</td><td>${s.missing}</td></tr>`).join("")}</tbody></table></div>`);
+    const spec = designRun.science_spec.spec;
+    if (spec.occlusion.role === "not_applicable") progressByName.Occlusion = "Not evaluated";
+    if (spec.panel.role === "not_applicable") {
+      progressByName.Selectivity = "Not evaluated";
+      progressByName.Breadth = "Not evaluated";
+    }
+    if (!designRun.candidates.length) progressByName.AF3 = "Optional";
+    if (report) $("runProgress").insertAdjacentHTML("beforeend", `<div class="table-scroll"><table class="stage-counts"><caption>Counts describe candidates already created; later stages wait for generation and sequencing.</caption><thead><tr><th>Stage</th><th>Candidates</th><th>Complete</th><th>Rejected</th><th>Skipped</th><th>Missing</th></tr></thead><tbody>${report.stages.map(s => `<tr><th>${escapeText(s.name)}</th><td>${s.candidates}</td><td>${s.optional ? "Optional" : s.not_applicable === s.candidates && s.candidates ? "Not applicable" : s.measured}</td><td>${s.rejected}</td><td>${s.skipped || 0}</td><td>${s.missing}</td></tr>`).join("")}</tbody></table></div>`);
   }
   $("innerLoop").innerHTML = pipelineStages
     .map(
