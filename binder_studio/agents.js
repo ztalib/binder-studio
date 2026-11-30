@@ -45,7 +45,7 @@ function planFields(s) {
     r.role.toLowerCase().includes("target"),
   );
   const surface = Object.values(current?.evidence || {}).find(
-    (e) => e.operation === "target_surface" && e.chain === s.chain,
+    (e) => e.operation === "target_surface" && e.target_chain === s.chain,
   );
   const mappedHotspots = surface
     ? s.hotspots.map((id) => surface.residue_map.find((r) => r.residue === id)?.author_residue || "unmapped")
