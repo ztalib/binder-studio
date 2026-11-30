@@ -156,7 +156,15 @@ def main():
                 page.set_viewport_size({"width": width, "height": 844})
                 assert page.evaluate(
                     "document.documentElement.scrollWidth <= innerWidth"
-                ), width
+                ), page.evaluate("""() => ({
+                    viewport: innerWidth,
+                    document: document.documentElement.scrollWidth,
+                    overflowing: [...document.querySelectorAll('body *')]
+                        .filter(el => el.getBoundingClientRect().right > innerWidth)
+                        .map(el => ({tag: el.tagName, id: el.id,
+                            className: el.className,
+                            right: el.getBoundingClientRect().right}))
+                })""")
             page.set_viewport_size({"width": 1080, "height": 900})
             if os.environ.get("STUDIO_TEST_ARTIFACTS"):
                 artifacts = Path(os.environ["STUDIO_TEST_ARTIFACTS"])
