@@ -35,14 +35,22 @@ The same workspace is accessible from `notebooks/manual.ipynb` after setup. Both
 
 ### Reopen your workspace
 
-Stop the server with **Control+C**. To reopen it later, run these commands from the checkout root:
+Stop the server with **Control+C**, or from another terminal in the checkout:
 
 ```sh
-source .venv/bin/activate
+./run.sh stop
+```
+
+This finds the server PID on port 8766 and stops it, retaining saved campaigns and results. For a custom port, use `./run.sh stop --port 8778`. It refuses to stop an unrelated program. On Linux, install `lsof` if it is missing. Stopping the server does not cancel work already submitted to a provider; use **Stop further submissions** in the app first when a batch is active.
+
+To update and reopen your workspace:
+
+```sh
+git pull --ff-only
 ./run.sh new
 ```
 
-`./run.sh new` creates `.studio-live` on first use and reopens it on subsequent visits. For another empty workspace, use `./run.sh new --workspace .studio-project-2` with an unused path. Both modes accept `--port 8767` to use another port. The script uses the checkout’s `.venv` when available. Refresh the browser after switching workspaces.
+`git pull --ff-only` updates without creating a merge commit; it stops if local and remote history have diverged. `./run.sh new` creates `.studio-live` on first use and reopens it on subsequent visits. For another empty workspace, use `./run.sh new --workspace .studio-project-2` with an unused path. Both modes accept `--port 8767` to use another port. The script uses the checkout’s `.venv` when available. Refresh the browser after switching workspaces.
 
 ## Explore the saved MBP demo
 
