@@ -1,6 +1,6 @@
 # Define another case
 
-For a first single-protein diagnostic pilot, use **New campaign → My own target**. Write the full objective (up to 8,000 characters), save it, and import a public PDB ID in Discover. Choose a protein chain if the structure has several. Prepared residue IDs are consecutive; the original author IDs and missing residues are saved and displayed. The adviser selects from calculated exposed residues; these are proposals, not proven binding sites. No measured-control or selectivity claims are created automatically.
+For a first single-protein diagnostic pilot, use **New campaign → My own target**. Write the full objective (up to 8,000 characters), choose **Save and choose target**, and import a public PDB ID in **Target**. Choose a protein chain if the structure has several. Prepared residue IDs are consecutive; the original author IDs and missing residues are saved and displayed. The adviser selects from calculated exposed residues; these are proposals, not proven binding sites. No measured-control or selectivity claims are created automatically.
 
 A notebook can use `binder_studio.workspace.create_target_campaign(workspace, objective, name="My experiment", accession="1ABC", chain="A")` with its actual public accession and target chain. This uses the same importer as the browser.
 

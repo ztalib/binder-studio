@@ -28,9 +28,9 @@ For a smaller saved-demo-only installation, see [installation options](docs/inst
 ./run.sh new
 ```
 
-Open **http://127.0.0.1:8766**. On first use, Studio creates an empty workspace at `.studio-live`. Choose **New campaign**, keep **My own target**, and describe what the binder should bind, do and avoid. Save the brief, then in **Target** confirm the suggested PDB ID and protein chain and select **Import target structure**. Studio supports PDB and mmCIF downloads, preserves the original residue mapping and calculates exposed residues. No JSON or reference binder is needed. Opening the empty workspace requires no API keys. Before asking the adviser or running predictions, follow [configuration](docs/configuration.md) and [the live walkthrough](docs/running-campaigns.md) for credentials, provider dependencies and budget approval.
+Open **http://127.0.0.1:8766**. On first use, Studio creates an empty workspace at `.studio-live`. Choose **New campaign**, keep **My own target**, and describe what the binder should bind, do and avoid. Choose **Save and choose target**, then in **Target** confirm the suggested PDB ID and protein chain and select **Import target structure**. Studio supports PDB and mmCIF downloads, preserves the original residue mapping and calculates exposed residues. No JSON or reference binder is needed. Opening the empty workspace requires no API keys. Before asking the adviser or running predictions, follow [configuration](docs/configuration.md) and [the live walkthrough](docs/running-campaigns.md) for credentials, provider dependencies and budget approval.
 
-The same workspace is accessible from `notebooks/manual.ipynb` after setup. Both interfaces use the same campaigns and results.
+The same workspace is accessible from `notebooks/manual.ipynb` after setup. Set `STUDIO_WORKSPACE=.studio-live` in `.env` or your shell so the notebook opens the same campaigns and results.
 
 ### Reopen your workspace
 
@@ -58,7 +58,7 @@ The demo is an optional, read-only workspace with saved results. Exploring it re
 
 ### Open the demo
 
-From the checkout root, with the environment active:
+From the checkout root:
 
 ```sh
 ./run.sh demo
@@ -69,7 +69,6 @@ The launcher imports the demo on first use and reopens it on subsequent visits. 
 ### Reopen an imported demo
 
 ```sh
-source .venv/bin/activate
 ./run.sh demo
 ```
 
@@ -95,8 +94,7 @@ Follow **Campaign brief → Target → Design plan → Run → Results**. Naviga
 
 Choose **Edit budget** next to the campaign limit in Target, Design plan or the launch preview. This changes only the cumulative ceiling, without renewing AI permission or starting work. Settings also exposes the budget and a separate **Renew AI review permission** action. Existing approvals and reservations are retained; budget edits can keep or increase the current ceiling.
 
-For your own target, import the structure in **Target**, then choose **Prepare design plan**. The adviser proposes and audits an initial design panel. Inspect its target, mapped hotspot residues, batch size and limitations in **Design plan** before approving execution. The first custom-target pilot is **diagnostic only**: it measures folding and site placement, and cannot establish functional blocking, conformational selectivity, novelty or measured binding. Specialized comparison panels still require a prepared case.
-
+For your own target, import the structure in **Target**, then choose **Prepare design plan**. The adviser proposes and audits an initial design panel. Inspect its target, mapped hotspot residues, batch size and limitations in **Design plan** before selecting **Review and start** and then **Approve and start round**. The first custom-target pilot is **diagnostic only**: it measures folding and site placement, and cannot establish functional blocking, conformational selectivity, novelty or measured binding. Specialized comparison panels still require a prepared case.
 
 Create a **separate live workspace**, install the provider dependencies and configure your own credentials. Start with one backbone and two sequences in an explicitly budgeted diagnostic round. Follow [the live walkthrough](docs/running-campaigns.md) in either the UI or `notebooks/manual.ipynb`; both call the same engine. The notebook can advance an approved round without a browser server.
 

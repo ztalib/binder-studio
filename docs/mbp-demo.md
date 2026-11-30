@@ -2,26 +2,20 @@
 
 MBP (maltose-binding protein) is the target. The known off7 binder and deposited 1SVX complex provide a reference interface. Published SPR observations supply experimental control context. New designs in this bundle are computational predictions.
 
-Import once into a new or empty directory:
+From the checkout root, open the demo with:
 
 ```sh
-python -m binder_studio.demo --workspace .studio-demo && python -m binder_studio.web --workspace .studio-demo --port 8766
+./run.sh demo
 ```
 
-For subsequent visits, activate your environment and launch the existing workspace directly:
-
-```sh
-python -m binder_studio.web --workspace .studio-demo --port 8766
-```
-
-“Choose a new empty workspace” means the import destination already contains files. Reopen an existing imported demo with the command above, or choose an unused path for a fresh import. Stop any server already using port 8766 with Control+C before switching workspaces.
+The launcher imports the demo on first use and reopens it on later visits. It selects the checkout's `.venv` automatically. An unrelated existing destination is refused; use `./run.sh demo --workspace .studio-demo-2` with an unused path for another copy. Stop a server on the same port with `./run.sh stop` or Control+C before switching workspaces.
 
 You can also execute `notebooks/mbp_demo.ipynb` against the imported workspace. The bundle is hash-checked before import and existing workspaces are never overwritten.
 
 ## What to inspect
 
-1. Read the target and off7 control in Discover.
-2. Open Review and compare six design rounds. Settings and grades stay attached to their original rounds.
+1. Read the target and off7 control in **Target → Inspect sources**.
+2. Open **Results** and compare six design rounds. Settings and grades stay attached to their original rounds.
 3. In the last round inspect all four candidates and the selected candidate's three folding/complex samples.
 4. Compare placement with the matched off7 control; rotate coordinates with View protein.
 5. Read the saved proposed next experiment. It remains unexecuted and cannot launch from this workspace.
